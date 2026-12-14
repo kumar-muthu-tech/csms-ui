@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sessions</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#0F172A;background:#F1F5F9}
+.card{background:#fff;border:1px solid #E2E8F0;border-radius:12px;padding:18px}
+.lbl{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#64748B}
+.t{border-collapse:separate;border-spacing:0;overflow:clip;width:100%;font-size:14px}
+.t th{text-align:left;font-weight:600;font-size:12px;color:#64748B;padding:10px 12px;border-bottom:1px solid #E2E8F0;background:#F8FAFC}
+.t td{padding:11px 12px;border-bottom:1px solid #E2E8F0}
+.t tbody tr:last-child td{border-bottom:0}.t tbody tr:hover{background:#F8FAFB}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;white-space:nowrap}
+.btn{font:600 14px Inter;height:40px;padding:0 16px;border-radius:8px;border:1px solid #CBD5E1;background:#fff;color:#0F172A;cursor:pointer}
+.sel{font:14px Inter;height:40px;padding:0 12px;border-radius:8px;border:1px solid #CBD5E1;background:#fff}
+.tl{border-left:2px solid #E2E8F0;margin-left:6px;padding-left:18px;display:flex;flex-direction:column;gap:14px;font-size:14px}
+</style>
+</helmet>
+<div style="display:flex;flex-wrap:wrap;min-height:1200px">
+<dc-import name="Sidebar" active="sessions" hint-size="248px,1200px"></dc-import>
+<div style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column">
+<dc-import name="Topbar" hint-size="100%,56px"></dc-import>
+<main style="padding:24px 28px;display:flex;flex-direction:column;gap:16px">
+
+<div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px">
+<div><h1 style="margin:0;font-size:24px">Sessions</h1><div style="color:#64748B;font-size:14px;margin-top:2px">OCPP 1.6 transactions and 2.x TransactionEvents in one list</div></div>
+<div style="display:flex;gap:8px"><button class="btn">Export CSV</button></div>
+</div>
+
+<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+<input class="sel" aria-label="From date" value="13 Dec 2026"><input class="sel" aria-label="To date" value="13 Dec 2026">
+<select class="sel" aria-label="Status"><option>All statuses</option><option>Active</option><option>Completed</option><option>Faulted</option></select>
+<select class="sel" aria-label="Site"><option>All sites</option></select>
+<input class="sel" aria-label="Token or user" placeholder="Token or user" style="width:200px">
+<span style="flex:1"></span><span style="font-size:13px;color:#64748B">6 sessions · 99.5 kWh · ₹1,494.00</span>
+</div>
+
+<div style="display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:14px;align-items:start">
+<div class="card" style="padding:0;overflow-x:auto"><table class="t" style="min-width:640px">
+<thead><tr><th scope="col" style="width:12%">Session</th><th scope="col" style="width:22%">Charge point · EVSE</th><th scope="col" style="width:20%">Token</th><th scope="col" style="width:10%">Started</th><th scope="col" style="width:14%;text-align:right">Energy</th><th scope="col" style="width:12%;text-align:right">Cost</th><th scope="col" style="width:10%">Status</th></tr></thead>
+<tbody>
+<tr style="background:#ECFDF5"><td><b>#10483</b></td><td>BLR-MG-002 · 1</td><td>APP-u1932</td><td>14:20</td><td style="text-align:right">21.9 kWh</td><td style="text-align:right">₹328.50</td><td><span class="pill" style="background:#CFFAFE;color:#0E7490">Charging</span></td></tr>
+<tr><td>#10482</td><td>BLR-MG-001 · 1</td><td>RFID-8841</td><td>14:02</td><td style="text-align:right">12.4 kWh</td><td style="text-align:right">₹186.00</td><td><span class="pill" style="background:#CFFAFE;color:#0E7490">Charging</span></td></tr>
+<tr><td>#10484</td><td>BLR-MG-002 · 2</td><td>RFID-2210</td><td>14:31</td><td style="text-align:right">9.8 kWh</td><td style="text-align:right">₹147.00</td><td><span class="pill" style="background:#CFFAFE;color:#0E7490">Charging</span></td></tr>
+<tr><td>#10485</td><td>BLR-WF-007 · 1</td><td>eMAID-IN*TRX*E1</td><td>14:44</td><td style="text-align:right">30.2 kWh</td><td style="text-align:right">₹453.00</td><td><span class="pill" style="background:#CFFAFE;color:#0E7490">Charging</span></td></tr>
+<tr><td>#10470</td><td>BLR-KOR-014 · 1</td><td>RFID-7001</td><td>11:10</td><td style="text-align:right">18.2 kWh</td><td style="text-align:right">₹273.00</td><td><span class="pill" style="background:#DCFCE7;color:#15803D">Completed</span></td></tr>
+<tr><td>#10466</td><td>BLR-IND-021 · 2</td><td>APP-u0457</td><td>10:05</td><td style="text-align:right">7.1 kWh</td><td style="text-align:right">₹106.50</td><td><span class="pill" style="background:#FEE2E2;color:#B91C1C">Faulted</span></td></tr>
+</tbody></table></div>
+
+<div class="card" style="display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;justify-content:space-between;align-items:flex-start"><div><div style="font-size:18px;font-weight:700">Session #10483</div><div style="font-size:13px;color:#64748B">BLR-MG-002 · EVSE 1 · APP-u1932 (Meera S)</div></div><button class="btn" style="height:34px;font-size:13px;color:#B91C1C;border-color:#F3C4C4">Stop session</button></div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+<div style="border:1px solid #E2E8F0;border-radius:10px;padding:12px"><div class="lbl">Energy</div><div style="font-size:22px;font-weight:700">21.9 kWh</div></div>
+<div style="border:1px solid #E2E8F0;border-radius:10px;padding:12px"><div class="lbl">Cost so far</div><div style="font-size:22px;font-weight:700">₹328.50</div></div>
+<div style="border:1px solid #E2E8F0;border-radius:10px;padding:12px"><div class="lbl">Duration</div><div style="font-size:22px;font-weight:700">48 min</div></div>
+<div style="border:1px solid #E2E8F0;border-radius:10px;padding:12px"><div class="lbl">Vehicle SoC <span style="font-weight:400;text-transform:none;letter-spacing:0">2.x</span></div><div style="font-size:22px;font-weight:700">32% → 71%</div></div>
+</div>
+<div><div class="lbl" style="margin-bottom:8px">Power (kW)</div><div style="display:flex;align-items:flex-end;gap:6px;height:80px;border-bottom:1px solid #E2E8F0"><div style="flex:1;height:60%;background:#10B981"></div><div style="flex:1;height:85%;background:#10B981"></div><div style="flex:1;height:100%;background:#047857"></div><div style="flex:1;height:100%;background:#047857"></div><div style="flex:1;height:96%;background:#10B981"></div><div style="flex:1;height:80%;background:#10B981"></div><div style="flex:1;height:70%;background:#10B981"></div><div style="flex:1;height:64%;background:#10B981"></div></div></div>
+<div><div class="lbl" style="margin-bottom:8px">Event timeline</div><div class="tl"><div><b>Started</b> · authorized APP-u1932 · 14:20</div><div><b>Updated</b> · Occupied → Charging · 14:21</div><div><b>Updated</b> · MeterValues Energy.Active.Import · 14:58</div></div></div>
+<div style="font-size:13px;color:#64748B;line-height:1.5;border-top:1px solid #E2E8F0;padding-top:12px">Tariff <b>Peak DC</b> · ₹24.00/kWh + idle ₹5/min after 15 min. <a href="Tariffs.dc.html" style="color:#047857;font-weight:600;text-decoration:none">View receipt</a> when completed.</div>
+</div>
+</div>
+
+<div class="card" style="padding:0"><div style="padding:16px 18px 6px" class="lbl">Reservations</div><table class="t">
+<thead><tr><th scope="col" style="width:10%">#</th><th scope="col" style="width:24%">Charge point · EVSE</th><th scope="col" style="width:22%">Token</th><th scope="col" style="width:16%">Expires</th><th scope="col" style="width:14%">Status</th><th scope="col" style="width:14%;text-align:right">Action</th></tr></thead>
+<tbody>
+<tr><td>301</td><td>BLR-MG-001 · 2</td><td>APP-u1932</td><td>15:30</td><td><span class="pill" style="background:#EDE9FE;color:#6D28D9">Reserved</span></td><td style="text-align:right"><button class="btn" style="height:30px;font-size:13px;color:#B91C1C;border-color:#F3C4C4">Cancel</button></td></tr>
+<tr><td>299</td><td>BLR-WF-007 · 1</td><td>RFID-8841</td><td>13:00</td><td><span class="pill" style="background:#DCFCE7;color:#15803D">Used</span></td><td style="text-align:right">—</td></tr>
+<tr><td>297</td><td>BLR-KOR-014 · 1</td><td>APP-u0457</td><td>11:00</td><td><span class="pill" style="background:#E5E7EB;color:#4B5563">Expired</span></td><td style="text-align:right">—</td></tr>
+</tbody></table></div>
+
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1200}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+.pg-Tariffs{margin:0;font-family:Inter,system-ui,sans-serif;color:#0F172A;background:#F1F5F9}
+.pg-Tariffs .card{background:#fff;border:1px solid #E2E8F0;border-radius:12px;padding:18px}
+.pg-Tariffs .lbl{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#64748B}
+.pg-Tariffs .t{border-collapse:separate;border-spacing:0;overflow:clip;width:100%;font-size:14px}
+.pg-Tariffs .t th{text-align:left;font-weight:600;font-size:12px;color:#64748B;padding:10px 12px;border-bottom:1px solid #E2E8F0;background:#F8FAFC}
+.pg-Tariffs .t td{padding:11px 12px;border-bottom:1px solid #E2E8F0}
+.pg-Tariffs .t tbody tr:last-child td{border-bottom:0}
+.pg-Tariffs .pill{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;white-space:nowrap}
+.pg-Tariffs .btn{font:600 14px Inter;height:40px;padding:0 16px;border-radius:8px;border:1px solid #CBD5E1;background:#fff;color:#0F172A;cursor:pointer}
+.pg-Tariffs .in{font:14px Inter;height:40px;padding:0 12px;border-radius:8px;border:1px solid #C5CBD6;background:#fff;width:100%;box-sizing:border-box;margin-top:4px}
+.pg-Tariffs label{font-size:12px;font-weight:600;display:block}

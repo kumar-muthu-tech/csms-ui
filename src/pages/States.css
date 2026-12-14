@@ -1,0 +1,9 @@
+.pg-States{margin:0;font-family:Inter,system-ui,sans-serif;color:#0F172A}
+.pg-States .card{background:#fff;border:1px solid #E2E8F0;border-radius:12px;padding:20px}
+.pg-States .lbl{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#64748B;margin-bottom:12px}
+.pg-States .btn{font:600 14px Inter;height:40px;padding:0 16px;border-radius:8px;border:1px solid #CBD5E1;background:#fff;color:#0F172A;cursor:pointer}
+.pg-States .in{font:14px Inter;height:40px;padding:0 12px;border-radius:8px;border:1px solid #C5CBD6;background:#fff;width:100%;box-sizing:border-box;margin-top:4px}
+.pg-States label.f{font-size:12px;font-weight:600;display:block;margin-top:10px}
+.pg-States .sk{background:linear-gradient(90deg,#EEF1F5,#F8FAFB,#EEF1F5);border-radius:6px;height:14px}
+.pg-States .dlg{background:#fff;border-radius:14px;box-shadow:0 12px 40px rgba(11,31,36,.25);padding:22px}
+.pg-States .pill{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px}

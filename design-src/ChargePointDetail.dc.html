@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Charge point detail</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#0F172A;background:#F1F5F9}
+.card{background:#fff;border:1px solid #E2E8F0;border-radius:12px;padding:18px}
+.lbl{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#64748B}
+.t{border-collapse:separate;border-spacing:0;overflow:clip;width:100%;font-size:14px}
+.t th{text-align:left;font-weight:600;font-size:12px;color:#64748B;padding:10px 12px;border-bottom:1px solid #E2E8F0}
+.t td{padding:11px 12px;border-bottom:1px solid #E2E8F0}
+.t tbody tr:last-child td{border-bottom:0}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;white-space:nowrap}
+.btn{font:600 14px Inter;height:40px;padding:0 16px;border-radius:8px;border:1px solid #CBD5E1;background:#fff;color:#0F172A;cursor:pointer}
+.tab{font:500 14px Inter;padding:11px 16px;border:0;background:none;cursor:pointer;border-bottom:2px solid transparent;color:#64748B;white-space:nowrap}
+.kv{display:grid;grid-template-columns:150px 1fr;gap:9px 12px;margin:0;font-size:14px}.kv dt{color:#64748B}.kv dd{margin:0}
+</style>
+</helmet>
+<div style="display:flex;flex-wrap:wrap;min-height:1400px">
+<dc-import name="Sidebar" active="cps" hint-size="248px,1400px"></dc-import>
+<div style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column">
+<dc-import name="Topbar" hint-size="100%,56px"></dc-import>
+<main style="padding:24px 28px;display:flex;flex-direction:column;gap:16px">
+
+<div style="font-size:13px"><a href="ChargePoints.dc.html" style="color:#047857;text-decoration:none;font-weight:600">Charge points</a> <span style="color:#64748B">/ BLR-MG-002</span></div>
+<div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px">
+<div><h1 style="margin:0;font-size:24px;display:flex;align-items:center;gap:10px">BLR-MG-002 <span class="pill" style="background:#DCFCE7;color:#15803D">● Online</span><span class="pill" style="background:#E0E7FF;color:#4338CA">OCPP 2.0.1</span></h1><div style="color:#64748B;font-size:14px;margin-top:4px">MG Road Hub · Delta DC Wallbox 50 · firmware 3.1.0 · 2 EVSEs</div></div>
+<div style="display:flex;gap:8px"><button class="btn">Reset ▾</button><button class="btn">Trigger message ▾</button><button class="btn" style="background:#047857;color:#fff;border-color:#047857">Remote start</button></div>
+</div>
+
+<div style="display:flex;border-bottom:1px solid #E2E8F0;overflow-x:auto" role="tablist">
+<button class="tab" role="tab" aria-selected="{{ov}}" style="{{sOv}}" onClick="{{goOv}}">Overview</button>
+<button class="tab" role="tab" aria-selected="{{co}}" style="{{sCo}}" onClick="{{goCo}}">Connectors</button>
+<button class="tab" role="tab" aria-selected="{{cm}}" style="{{sCm}}" onClick="{{goCm}}">Commands</button>
+<button class="tab" role="tab" aria-selected="{{cf}}" style="{{sCf}}" onClick="{{goCf}}">Configuration</button>
+<button class="tab" role="tab" aria-selected="{{pr}}" style="{{sPr}}" onClick="{{goPr}}">Charging profiles</button>
+<button class="tab" role="tab" aria-selected="{{fw}}" style="{{sFw}}" onClick="{{goFw}}">Firmware & logs</button>
+<button class="tab" role="tab" aria-selected="{{ms}}" style="{{sMs}}" onClick="{{goMs}}">OCPP messages</button>
+<button class="tab" role="tab" aria-selected="{{hi}}" style="{{sHi}}" onClick="{{goHi}}">History</button>
+</div>
+
+<sc-if value="{{ov}}" hint-placeholder-val="{{ true }}">
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px">
+<div class="card"><div class="lbl" style="margin-bottom:12px">Identity</div><dl class="kv"><dt>Charge point ID</dt><dd>BLR-MG-002</dd><dt>Site</dt><dd>MG Road Hub</dd><dt>Vendor · model</dt><dd>Delta · DC Wallbox 50</dd><dt>Serial number</dt><dd>SN-88123-002</dd><dt>Firmware</dt><dd>3.1.0 <span class="pill" style="background:#DBEAFE;color:#1D4ED8;margin-left:6px">3.1.1 available</span></dd><dt>Modem ICCID</dt><dd>8991101200003204510</dd><dt>Meter</dt><dd>EM-4400 · S/N 77120</dd><dt>Location</dt><dd>12.9756° N, 77.6068° E</dd></dl></div>
+<div class="card"><div class="lbl" style="margin-bottom:12px">Connection</div><dl class="kv"><dt>Status</dt><dd><span class="pill" style="background:#DCFCE7;color:#15803D">● Online</span></dd><dt>Connected since</dt><dd>Today 08:12 (6 h 02 min)</dd><dt>Last heartbeat</dt><dd>14 s ago · interval 300 s</dd><dt>Remote address</dt><dd>10.20.4.18</dd><dt>Protocol</dt><dd>ocpp2.0.1 over TLS 1.3</dd><dt>Security profile</dt><dd>2 · TLS + Basic auth</dd><dt>Registration</dt><dd>Accepted</dd></dl>
+<div style="display:flex;gap:8px;margin-top:16px"><button class="btn" style="height:34px;font-size:13px">Rotate password</button><button class="btn" style="height:34px;font-size:13px;color:#B91C1C;border-color:#F3C4C4">Disconnect</button></div></div>
+</div>
+<div class="card"><div class="lbl">Power over last 24 h (kW)</div>
+<div style="display:flex;align-items:flex-end;gap:10px;height:120px;margin-top:14px;border-bottom:1px solid #E2E8F0">
+<div style="flex:1;height:4%;background:#10B981"></div><div style="flex:1;height:4%;background:#10B981"></div><div style="flex:1;height:10%;background:#10B981"></div><div style="flex:1;height:4%;background:#10B981"></div><div style="flex:1;height:4%;background:#10B981"></div><div style="flex:1;height:22%;background:#10B981"></div><div style="flex:1;height:55%;background:#10B981"></div><div style="flex:1;height:75%;background:#10B981"></div><div style="flex:1;height:30%;background:#10B981"></div><div style="flex:1;height:92%;background:#10B981"></div><div style="flex:1;height:100%;background:#047857"></div><div style="flex:1;height:84%;background:#10B981"></div>
+</div></div>
+</sc-if>
+
+<sc-if value="{{co}}" hint-placeholder-val="{{ false }}">
+<div class="card" style="padding:0"><table class="t">
+<thead><tr><th scope="col" style="width:8%">EVSE</th><th scope="col" style="width:16%">Connector</th><th scope="col" style="width:14%">Status</th><th scope="col" style="width:12%">Power</th><th scope="col" style="width:14%">Session</th><th scope="col" style="width:12%">Max</th><th scope="col" style="width:24%;text-align:right">Actions</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>CCS2 · DC</td><td><span class="pill" style="background:#CFFAFE;color:#0E7490">⚡ Charging</span></td><td>38.2 kW</td><td>#10483</td><td>50 kW</td><td style="text-align:right"><button class="btn" style="height:30px;font-size:13px">Availability</button> <button class="btn" style="height:30px;font-size:13px">Unlock</button></td></tr>
+<tr><td>2</td><td>CCS2 · DC</td><td><span class="pill" style="background:#CFFAFE;color:#0E7490">⚡ Charging</span></td><td>8.3 kW</td><td>#10484</td><td>50 kW</td><td style="text-align:right"><button class="btn" style="height:30px;font-size:13px">Availability</button> <button class="btn" style="height:30px;font-size:13px">Unlock</button></td></tr>
+</tbody></table></div>
+<div class="card" style="font-size:14px;line-height:1.55">On OCPP 1.6 the EVSE column is the connector id; the same screen is used and the detail row shows “EVSE = connector” in the tooltip. <b>Change availability</b> asks for scope (whole charge point, EVSE or connector) and Operative / Inoperative, with “schedule when idle” when sessions are active.</div>
+</sc-if>
+
+<sc-if value="{{cm}}" hint-placeholder-val="{{ false }}">
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px">
+<div class="card"><b>Remote start</b><div style="color:#64748B;font-size:13px;margin:4px 0 12px">Start a session for a token on an EVSE.</div><button class="btn" style="background:#047857;color:#fff;border-color:#047857">Run…</button></div>
+<div class="card"><b>Remote stop</b><div style="color:#64748B;font-size:13px;margin:4px 0 12px">Stop an active session.</div><button class="btn">Run…</button></div>
+<div class="card"><b>Reset</b><div style="color:#64748B;font-size:13px;margin:4px 0 12px">Soft / hard (1.6), immediate / on idle (2.x).</div><button class="btn">Run…</button></div>
+<div class="card"><b>Unlock connector</b><div style="color:#64748B;font-size:13px;margin:4px 0 12px">Release a stuck cable.</div><button class="btn">Run…</button></div>
+<div class="card"><b>Trigger message</b><div style="color:#64748B;font-size:13px;margin:4px 0 12px">Ask for Boot, Heartbeat, MeterValues, Status.</div><button class="btn">Run…</button></div>
+<div class="card"><b>Clear cache · Data transfer</b><div style="color:#64748B;font-size:13px;margin:4px 0 12px">Authorization cache and vendor payloads.</div><button class="btn">Run…</button></div>
+</div>
+<div class="card" style="padding:0"><div style="padding:16px 18px 4px" class="lbl">Recent commands</div><table class="t">
+<thead><tr><th scope="col" style="width:14%">Time</th><th scope="col" style="width:28%">Action</th><th scope="col" style="width:16%">Status</th><th scope="col" style="width:20%">By</th><th scope="col" style="width:22%">Response</th></tr></thead>
+<tbody>
+<tr><td>14:10:02</td><td>RequestStartTransaction</td><td><span class="pill" style="background:#DCFCE7;color:#15803D">Accepted</span></td><td>kumar</td><td>Accepted</td></tr>
+<tr><td>13:40:11</td><td>Reset (OnIdle)</td><td><span class="pill" style="background:#DCFCE7;color:#15803D">Accepted</span></td><td>priya</td><td>Scheduled</td></tr>
+<tr><td>12:02:55</td><td>SetVariables</td><td><span class="pill" style="background:#FEE2E2;color:#B91C1C">Rejected</span></td><td>kumar</td><td>NotSupportedAttributeType</td></tr>
+</tbody></table></div>
+</sc-if>
+
+<sc-if value="{{cf}}" hint-placeholder-val="{{ false }}">
+<div class="card" style="padding:0"><div style="display:flex;justify-content:space-between;align-items:center;padding:14px 18px"><div class="lbl">Variables (2.x) · cached 6 min ago</div><button class="btn" style="height:34px;font-size:13px">Refresh from charge point</button></div><table class="t">
+<thead><tr><th scope="col" style="width:30%">Component · variable</th><th scope="col" style="width:20%">Value</th><th scope="col" style="width:16%">Access</th><th scope="col" style="width:20%">Source</th><th scope="col" style="width:14%;text-align:right">Action</th></tr></thead>
+<tbody>
+<tr><td>OCPPCommCtrlr · HeartbeatInterval</td><td>300</td><td>Read / write</td><td>Template “Delta DC 2.0.1”</td><td style="text-align:right"><button class="btn" style="height:30px;font-size:13px">Edit</button></td></tr>
+<tr><td>SampledDataCtrlr · TxUpdatedInterval</td><td>60</td><td>Read / write</td><td>Charge point</td><td style="text-align:right"><button class="btn" style="height:30px;font-size:13px">Edit</button></td></tr>
+<tr><td>SecurityCtrlr · BasicAuthPassword</td><td>••••••••</td><td>Write only</td><td>—</td><td style="text-align:right"><button class="btn" style="height:30px;font-size:13px">Rotate</button></td></tr>
+<tr><td>EVSE · AvailabilityState</td><td>Available</td><td>Read only</td><td>Charge point</td><td style="text-align:right">—</td></tr>
+</tbody></table></div>
+</sc-if>
+
+<sc-if value="{{pr}}" hint-placeholder-val="{{ false }}">
+<div class="card" style="padding:0"><div style="display:flex;justify-content:space-between;align-items:center;padding:14px 18px"><div class="lbl">Installed charging profiles</div><button class="btn" style="height:34px;font-size:13px;background:#047857;color:#fff;border-color:#047857">+ Set profile</button></div><table class="t">
+<thead><tr><th scope="col" style="width:8%">ID</th><th scope="col" style="width:26%">Purpose</th><th scope="col" style="width:10%">Stack</th><th scope="col" style="width:18%">Kind</th><th scope="col" style="width:26%">Limit</th><th scope="col" style="width:12%;text-align:right">Action</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>ChargingStationMaxProfile</td><td>0</td><td>Absolute</td><td>100 kW</td><td style="text-align:right"><button class="btn" style="height:30px;font-size:13px;color:#B91C1C;border-color:#F3C4C4">Clear</button></td></tr>
+<tr><td>7</td><td>TxDefaultProfile</td><td>1</td><td>Recurring · daily</td><td>16 A until 22:00, then 32 A</td><td style="text-align:right"><button class="btn" style="height:30px;font-size:13px;color:#B91C1C;border-color:#F3C4C4">Clear</button></td></tr>
+</tbody></table></div>
+<div class="card"><div class="lbl">Composite schedule · next 24 h (A)</div><div style="display:flex;align-items:flex-end;gap:8px;height:90px;margin-top:12px;border-bottom:1px solid #E2E8F0"><div style="flex:1;height:50%;background:#10B981"></div><div style="flex:1;height:50%;background:#10B981"></div><div style="flex:1;height:100%;background:#047857"></div><div style="flex:1;height:100%;background:#047857"></div><div style="flex:1;height:100%;background:#047857"></div><div style="flex:1;height:100%;background:#047857"></div><div style="flex:1;height:50%;background:#10B981"></div><div style="flex:1;height:50%;background:#10B981"></div></div></div>
+</sc-if>
+
+<sc-if value="{{fw}}" hint-placeholder-val="{{ false }}">
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px">
+<div class="card"><div class="lbl" style="margin-bottom:10px">Firmware</div><div style="font-size:14px;line-height:1.7">Installed <b>3.1.0</b> · available <b>3.1.1</b> (signed)<br>Last update: 02 Nov, <span style="color:#15803D;font-weight:600">Installed</span></div><button class="btn" style="margin-top:12px;background:#047857;color:#fff;border-color:#047857">Update firmware…</button></div>
+<div class="card"><div class="lbl" style="margin-bottom:10px">Diagnostics & logs</div><div style="font-size:14px;line-height:1.7">diag-2026-12-12.zip · 1.2 MB<br>security-2026-12-10.log · 86 KB</div><button class="btn" style="margin-top:12px">Request logs…</button></div>
+</div>
+</sc-if>
+
+<sc-if value="{{ms}}" hint-placeholder-val="{{ false }}">
+<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><div class="lbl">Raw OCPP frames · live</div><span style="font-size:13px;color:#64748B">Filter: all actions ▾ · Pause</span></div>
+<pre style="margin:0;background:#0F172A;color:#BFE8E3;border-radius:10px;padding:14px;font-size:12px;line-height:1.7;overflow:auto">14:12:03  CP → CSMS  [2,"a91","Heartbeat",{}]
+14:12:03  CSMS → CP  [3,"a91",{"currentTime":"2026-12-13T14:12:03Z"}]
+14:10:02  CSMS → CP  [2,"c27","RequestStartTransaction",{"idToken":{"idToken":"RFID-8841","type":"ISO14443"},"evseId":1}]
+14:10:02  CP → CSMS  [3,"c27",{"status":"Accepted"}]
+14:10:04  CP → CSMS  [2,"a92","TransactionEvent",{"eventType":"Started","evse":{"id":1}}]</pre></div>
+</sc-if>
+
+<sc-if value="{{hi}}" hint-placeholder-val="{{ false }}">
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px">
+<div class="card"><div class="lbl" style="margin-bottom:10px">Status history</div><div style="font-size:14px;line-height:2">14:02 · EVSE 1 · Charging<br>14:01 · EVSE 1 · Occupied<br>12:30 · EVSE 1 · Available</div></div>
+<div class="card"><div class="lbl" style="margin-bottom:10px">Boot history</div><div style="font-size:14px;line-height:2">Today 08:12 · PowerUp · Accepted<br>02 Nov · FirmwareUpdate · Accepted</div></div>
+</div>
+</sc-if>
+
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1400}}'>
+class Component extends DCLogic {
+state = { tab: 'ov' };
+renderVals() {
+const t = this.state.tab, on = 'color:#047857;font-weight:600;border-bottom-color:#047857', off = '';
+const go = (k) => () => this.setState({ tab: k });
+const o = {};
+for (const k of ['ov','co','cm','cf','pr','fw','ms','hi']) {
+const k2 = k[0].toUpperCase() + k.slice(1);
+o[k] = t === k; o['s' + k2] = t === k ? on : off; o['go' + k2] = go(k);
+}
+return o;
+}
+}
+</script>
+</body>
+</html>

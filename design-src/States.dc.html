@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dialogs and states</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#0F172A}
+.card{background:#fff;border:1px solid #E2E8F0;border-radius:12px;padding:20px}
+.lbl{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#64748B;margin-bottom:12px}
+.btn{font:600 14px Inter;height:40px;padding:0 16px;border-radius:8px;border:1px solid #CBD5E1;background:#fff;color:#0F172A;cursor:pointer}
+.in{font:14px Inter;height:40px;padding:0 12px;border-radius:8px;border:1px solid #C5CBD6;background:#fff;width:100%;box-sizing:border-box;margin-top:4px}
+label.f{font-size:12px;font-weight:600;display:block;margin-top:10px}
+.sk{background:linear-gradient(90deg,#EEF1F5,#F8FAFB,#EEF1F5);border-radius:6px;height:14px}
+.dlg{background:#fff;border-radius:14px;box-shadow:0 12px 40px rgba(11,31,36,.25);padding:22px}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px}
+</style>
+</helmet>
+<div style="width:1440px;box-sizing:border-box;padding:48px 64px;background:#F1F5F9;display:flex;flex-direction:column;gap:24px">
+
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start">
+<div style="background:#0F172A;border-radius:14px;padding:24px"><div class="dlg">
+<div style="font-size:18px;font-weight:700">Remote start</div><div style="font-size:13px;color:#64748B;margin-top:2px">BLR-MG-002 · OCPP 2.0.1 → RequestStartTransaction</div>
+<label class="f">EVSE<select class="in"><option>1 · Available</option><option>2 · Charging (unavailable)</option></select></label>
+<label class="f">ID token<input class="in" value="RFID-0001"></label>
+<label class="f">Charging profile (optional)<select class="in"><option>None</option><option>Eco mode · 7 kW</option></select></label>
+<div style="display:flex;gap:8px;justify-content:flex-end;margin-top:18px"><button class="btn">Cancel</button><button class="btn" style="background:#047857;color:#fff;border-color:#047857">Send command</button></div></div></div>
+
+<div style="background:#0F172A;border-radius:14px;padding:24px"><div class="dlg">
+<div style="font-size:18px;font-weight:700">Reset 2 charge points?</div><div style="font-size:14px;color:#64748B;margin-top:6px;line-height:1.5">BLR-MG-001 and BLR-MG-002 have <b style="color:#0F172A">3 active sessions</b>. A hard reset will interrupt them.</div>
+<label class="f">Type<select class="in"><option>Soft / on idle (wait for sessions to end)</option><option>Hard / immediate</option></select></label>
+<label class="f">Type RESET to confirm<input class="in" placeholder="RESET"></label>
+<div style="display:flex;gap:8px;justify-content:flex-end;margin-top:18px"><button class="btn">Cancel</button><button class="btn" style="background:#B91C1C;color:#fff;border-color:#B91C1C">Reset charge points</button></div></div></div>
+
+<div class="card"><div class="lbl">Command lifecycle toasts</div>
+<div style="display:flex;flex-direction:column;gap:10px;font-size:13px;line-height:1.5">
+<div style="background:#0F172A;color:#fff;border-radius:10px;padding:12px 14px"><b>Reset queued</b> · BLR-MG-002</div>
+<div style="background:#0F172A;color:#fff;border-radius:10px;padding:12px 14px"><b>Sent to charge point…</b> waiting for response (30 s)</div>
+<div style="background:#0F172A;color:#fff;border-radius:10px;padding:12px 14px"><b>Accepted</b> · 1.2 s <span style="color:#6EE7B7">●</span></div>
+<div style="background:#7F1D1D;color:#fff;border-radius:10px;padding:12px 14px"><b>Rejected: NotSupported</b> · BLR-KOR-014 does not support this key. <u>Details</u></div>
+<div style="background:#78350F;color:#fff;border-radius:10px;padding:12px 14px"><b>Timed out</b> · no answer in 30 s. <u>Retry</u></div>
+<div style="background:#374151;color:#fff;border-radius:10px;padding:12px 14px"><b>Charge point offline</b> · command not sent. <u>Queue for reconnect</u></div>
+</div></div>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start">
+<div class="card" style="text-align:center;padding:36px 24px"><div class="lbl" style="text-align:left">Empty state</div>
+<div style="width:56px;height:56px;border-radius:50%;background:#ECFDF5;margin:8px auto;display:grid;place-items:center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div>
+<div style="font-size:18px;font-weight:700;margin-top:10px">No charge points yet</div><div style="font-size:14px;color:#64748B;margin:6px 0 16px;line-height:1.5">Add one manually or import a CSV. Charge points connect to wss://csms.example.com/ocpp/&lt;version&gt;/&lt;id&gt;.</div>
+<button class="btn" style="background:#047857;color:#fff;border-color:#047857">+ Add charge point</button> <button class="btn">Import CSV</button></div>
+
+<div class="card"><div class="lbl">Loading (skeleton)</div>
+<div style="display:flex;flex-direction:column;gap:16px"><div class="sk" style="width:40%;height:20px"></div>
+<div style="display:flex;gap:12px"><div class="sk" style="flex:1;height:14px"></div><div class="sk" style="flex:1"></div><div class="sk" style="flex:1"></div></div>
+<div style="display:flex;gap:12px"><div class="sk" style="flex:1"></div><div class="sk" style="flex:1"></div><div class="sk" style="flex:1"></div></div>
+<div style="display:flex;gap:12px"><div class="sk" style="flex:1"></div><div class="sk" style="flex:1"></div><div class="sk" style="flex:1"></div></div>
+<div style="display:flex;gap:12px"><div class="sk" style="flex:1"></div><div class="sk" style="flex:1"></div><div class="sk" style="flex:1"></div></div></div>
+<div style="font-size:12px;color:#64748B;margin-top:12px">Skeleton for under 2 s; after that a spinner and “Still loading…”.</div></div>
+
+<div class="card"><div class="lbl">Error state</div>
+<div style="border:1px solid #F3C4C4;background:#FEF2F2;border-radius:10px;padding:16px"><div style="font-weight:700;color:#B91C1C">Could not load charge points</div><div style="font-size:14px;color:#64748B;margin:6px 0 12px;line-height:1.5">The CSMS API did not respond (503). Your data is safe; live updates will resume automatically.</div><button class="btn" style="height:34px;font-size:13px">Try again</button> <span style="font-size:12px;color:#64748B;margin-left:8px">Request id 7f3a-91c2</span></div>
+<div style="font-size:12px;color:#64748B;margin-top:12px">Validation errors show inline under the field; permission errors say which role is needed.</div></div>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start">
+<div class="card"><div class="lbl">Offline charge point banner</div>
+<div style="background:#FEF3C7;border:1px solid #F5D98B;border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.5"><b style="color:#92400E">BLR-HSR-003 has been offline for 42 minutes.</b> Remote commands are disabled. <u>Queue commands for reconnect</u> · last seen 14:02 · last IP 10.20.9.4</div></div>
+<div class="card"><div class="lbl">Version-limited control</div>
+<div style="display:flex;align-items:center;gap:10px"><button class="btn" disabled style="background:#E5E7EB;color:#6B7280;border-color:#E5E7EB">Set display message</button><span class="pill" style="background:#F3F4F6;color:#4B5563">2.x only</span></div>
+<div style="font-size:13px;color:#64748B;margin-top:8px;line-height:1.5">Tooltip on hover or focus: “BLR-KOR-014 uses OCPP 1.6, which has no display messages.”</div></div>
+<div class="card"><div class="lbl">Bulk import result</div>
+<div style="font-size:14px;line-height:1.8">48 rows processed<br><b style="color:#15803D">45 created</b> · <b style="color:#B45309">2 duplicates skipped</b> · <b style="color:#B91C1C">1 invalid (row 31: site not found)</b></div><button class="btn" style="margin-top:10px;height:34px;font-size:13px">Download error report</button></div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1250}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

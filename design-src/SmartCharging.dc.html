@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Smart charging</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#0F172A;background:#F1F5F9}
+.card{background:#fff;border:1px solid #E2E8F0;border-radius:12px;padding:18px}
+.lbl{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#64748B}
+.t{border-collapse:separate;border-spacing:0;overflow:clip;width:100%;font-size:14px}
+.t th{text-align:left;font-weight:600;font-size:12px;color:#64748B;padding:10px 12px;border-bottom:1px solid #E2E8F0;background:#F8FAFC}
+.t td{padding:11px 12px;border-bottom:1px solid #E2E8F0}
+.t tbody tr:last-child td{border-bottom:0}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;white-space:nowrap}
+.btn{font:600 14px Inter;height:40px;padding:0 16px;border-radius:8px;border:1px solid #CBD5E1;background:#fff;color:#0F172A;cursor:pointer}
+.in{font:14px Inter;height:40px;padding:0 12px;border-radius:8px;border:1px solid #C5CBD6;background:#fff;width:100%;box-sizing:border-box;margin-top:4px}
+label{font-size:12px;font-weight:600;display:block}
+</style>
+</helmet>
+<div style="display:flex;flex-wrap:wrap;min-height:1150px">
+<dc-import name="Sidebar" active="load" hint-size="248px,1150px"></dc-import>
+<div style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column">
+<dc-import name="Topbar" hint-size="100%,56px"></dc-import>
+<main style="padding:24px 28px;display:flex;flex-direction:column;gap:16px">
+
+<div><h1 style="margin:0;font-size:24px">Smart charging</h1><div style="color:#64748B;font-size:14px;margin-top:2px">Keep each site under its grid limit and apply time-of-day rules</div></div>
+
+<div style="display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:14px;align-items:start">
+<div class="card" style="display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;justify-content:space-between;align-items:center"><div style="font-size:16px;font-weight:700">Load management · MG Road Hub</div><span class="pill" style="background:#DCFCE7;color:#15803D">● Enabled</span></div>
+<label>Site grid limit (A per phase)<input class="in" value="125"></label>
+<label>Strategy<select class="in"><option>Equal share</option><option>First come, first served</option><option>Priority by token group</option><option>Dynamic from grid meter</option></select></label>
+<label>Fallback current if the link to the CSMS is lost (A)<input class="in" value="6"></label>
+<div style="font-size:12px;color:#64748B;line-height:1.5">Applying sends a <b>ChargingStationMaxProfile</b> to each charge point on this site and a <b>TxProfile</b> per active session. Charge points that reject it are listed after apply.</div>
+<div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn">Discard</button><button class="btn" style="background:#047857;color:#fff;border-color:#047857">Apply to site</button></div>
+</div>
+<div class="card"><div class="lbl" style="margin-bottom:12px">Live allocation · 125 A limit</div>
+<div style="display:flex;height:22px;border-radius:6px;overflow:hidden;margin-bottom:6px"><span style="flex:31;background:#047857"></span><span style="flex:60;background:#10B981"></span><span style="flex:34;background:#E8ECF1"></span></div>
+<div style="display:flex;justify-content:space-between;font-size:12px;color:#64748B;margin-bottom:12px"><span>91 A in use</span><span>34 A free</span></div>
+<table class="t" style="border:1px solid #E2E8F0;border-radius:10px">
+<thead><tr><th scope="col" style="width:34%">Charge point</th><th scope="col" style="width:22%">Allocated</th><th scope="col" style="width:22%">Using</th><th scope="col" style="width:22%">Status</th></tr></thead>
+<tbody>
+<tr><td>BLR-MG-001</td><td>32 A</td><td>31 A</td><td><span class="pill" style="background:#DCFCE7;color:#15803D">Applied</span></td></tr>
+<tr><td>BLR-MG-002</td><td>63 A</td><td>60 A</td><td><span class="pill" style="background:#DCFCE7;color:#15803D">Applied</span></td></tr>
+</tbody></table></div>
+</div>
+
+<div class="card" style="padding:0"><div style="display:flex;justify-content:space-between;align-items:center;padding:16px 18px 6px"><div class="lbl">Charging profile templates</div><button class="btn" style="height:34px;font-size:13px;background:#047857;color:#fff;border-color:#047857">+ New template</button></div><table class="t">
+<thead><tr><th scope="col" style="width:20%">Template</th><th scope="col" style="width:24%">Purpose</th><th scope="col" style="width:30%">Schedule</th><th scope="col" style="width:14%">Applied to</th><th scope="col" style="width:12%;text-align:right">Action</th></tr></thead>
+<tbody>
+<tr><td><b>Night cheap rate</b></td><td>TxDefaultProfile</td><td>Daily: 16 A 06–22, 32 A 22–06</td><td>6 charge points</td><td style="text-align:right"><button class="btn" style="height:30px;font-size:13px">Apply…</button></td></tr>
+<tr><td><b>Site cap 100 kW</b></td><td>ChargingStationMaxProfile</td><td>Absolute 100 kW</td><td>3 charge points</td><td style="text-align:right"><button class="btn" style="height:30px;font-size:13px">Apply…</button></td></tr>
+<tr><td><b>Eco mode</b></td><td>TxProfile</td><td>Relative 7 kW</td><td>—</td><td style="text-align:right"><button class="btn" style="height:30px;font-size:13px">Apply…</button></td></tr>
+</tbody></table></div>
+
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px">
+<div class="card"><div class="lbl" style="margin-bottom:10px">Schedule editor · Night cheap rate (A)</div>
+<div style="display:flex;align-items:flex-end;gap:8px;height:110px;border-bottom:1px solid #E2E8F0"><div style="flex:1;height:100%;background:#047857"></div><div style="flex:1;height:100%;background:#047857"></div><div style="flex:1;height:50%;background:#10B981"></div><div style="flex:1;height:50%;background:#10B981"></div><div style="flex:1;height:50%;background:#10B981"></div><div style="flex:1;height:50%;background:#10B981"></div><div style="flex:1;height:50%;background:#10B981"></div><div style="flex:1;height:100%;background:#047857"></div></div>
+<div style="display:flex;justify-content:space-between;font-size:12px;color:#64748B;margin-top:6px"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>22:00</span></div></div>
+<div class="card"><div class="lbl" style="margin-bottom:10px">Apply template</div><div style="font-size:14px;line-height:1.7;margin-bottom:12px">Choose targets: all charge points on a site, a hand-picked list, or a tag. The result lists accepted, rejected and offline charge points; offline ones retry on reconnect.</div><div style="display:flex;gap:8px"><button class="btn">Pick sites…</button><button class="btn" style="background:#047857;color:#fff;border-color:#047857">Apply to 6 charge points</button></div></div>
+</div>
+
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1150}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

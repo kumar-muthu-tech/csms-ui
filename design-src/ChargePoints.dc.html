@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Charge points list</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#0F172A;background:#F1F5F9}
+.card{background:#fff;border:1px solid #E2E8F0;border-radius:12px}
+.t{border-collapse:separate;border-spacing:0;overflow:clip;width:100%;font-size:14px}
+.t th{text-align:left;font-weight:600;font-size:12px;color:#64748B;padding:10px 12px;border-bottom:1px solid #E2E8F0;background:#F8FAFC}
+.t td{padding:12px;border-bottom:1px solid #E2E8F0}
+.t tbody tr:last-child td{border-bottom:0}.t tbody tr:hover{background:#F8FAFB}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;white-space:nowrap}
+.btn{font:600 14px Inter;height:40px;padding:0 16px;border-radius:8px;border:1px solid #CBD5E1;background:#fff;color:#0F172A;cursor:pointer}
+.sel{font:14px Inter;height:40px;padding:0 12px;border-radius:8px;border:1px solid #CBD5E1;background:#fff}
+a.id{color:#047857;font-weight:700;text-decoration:none}a.id:hover{text-decoration:underline}
+.dot{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;color:#fff;font-size:11px;font-weight:700;margin-right:4px}
+</style>
+</helmet>
+<div style="display:flex;flex-wrap:wrap;min-height:1100px">
+<dc-import name="Sidebar" active="cps" hint-size="248px,1100px"></dc-import>
+<div style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column">
+<dc-import name="Topbar" hint-size="100%,56px"></dc-import>
+<main style="padding:24px 28px;display:flex;flex-direction:column;gap:16px">
+
+<div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px">
+<div><h1 style="margin:0;font-size:24px">Charge points</h1><div style="color:#64748B;font-size:14px;margin-top:2px">6 charge points · 5 online · 12 connectors</div></div>
+<div style="display:flex;gap:8px"><button class="btn">Import CSV</button><button class="btn" style="background:#047857;color:#fff;border-color:#047857">+ Add charge point</button></div>
+</div>
+
+<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+<label style="flex:0 1 300px"><span style="position:absolute;left:-9999px">Search charge points</span><input placeholder="Search ID, site, vendor, serial" class="sel" style="width:100%;box-sizing:border-box"></label>
+<select class="sel" aria-label="OCPP version"><option>All OCPP versions</option><option>1.6</option><option>2.0.1</option><option>2.1</option></select>
+<select class="sel" aria-label="Connection"><option>All connections</option><option>Online</option><option>Offline</option></select>
+<select class="sel" aria-label="Connector status"><option>Any connector status</option><option>Faulted</option><option>Charging</option></select>
+<select class="sel" aria-label="Site"><option>All sites</option></select>
+<span style="flex:1"></span>
+<span style="font-size:13px;color:#64748B">Showing 1–6 of 6</span>
+</div>
+
+<div style="display:flex;align-items:center;gap:12px;background:#ECFDF5;border:1px solid #BFE3DE;border-radius:10px;padding:10px 14px;font-size:14px"><b>2 selected</b><span style="color:#64748B">Bulk actions</span><button class="btn" style="height:32px;font-size:13px">Reset</button><button class="btn" style="height:32px;font-size:13px">Change availability</button><button class="btn" style="height:32px;font-size:13px">Apply config template</button><button class="btn" style="height:32px;font-size:13px">Schedule firmware</button><span style="flex:1"></span><a href="#" style="color:#047857;font-weight:600;font-size:13px;text-decoration:none">Clear selection</a></div>
+
+<div class="card" style="overflow-x:auto">
+<table class="t" style="min-width:980px">
+<thead><tr><th scope="col" style="width:4%"><input type="checkbox" aria-label="Select all"></th><th scope="col" style="width:14%">Charge point</th><th scope="col" style="width:16%">Site</th><th scope="col" style="width:8%">OCPP</th><th scope="col" style="width:11%">Connection</th><th scope="col" style="width:13%">Connectors</th><th scope="col" style="width:14%">Vendor · model</th><th scope="col" style="width:8%">Firmware</th><th scope="col" style="width:8%;text-align:right">Power</th><th scope="col" style="width:4%"><br></th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" checked aria-label="Select BLR-MG-001"></td><td><a class="id" href="ChargePointDetail.dc.html">BLR-MG-001</a></td><td>MG Road Hub</td><td><span class="pill" style="background:#DBEAFE;color:#1D4ED8">1.6</span></td><td><span class="pill" style="background:#DCFCE7;color:#15803D">● Online</span></td><td><span class="dot" style="background:#0E7490" title="Charging">1</span><span class="dot" style="background:#15803D" title="Available">2</span></td><td>ABB · Terra AC 7</td><td>1.8.2</td><td style="text-align:right">7.2 kW</td><td>⋯</td></tr>
+<tr><td><input type="checkbox" checked aria-label="Select BLR-MG-002"></td><td><a class="id" href="ChargePointDetail.dc.html">BLR-MG-002</a></td><td>MG Road Hub</td><td><span class="pill" style="background:#E0E7FF;color:#4338CA">2.0.1</span></td><td><span class="pill" style="background:#DCFCE7;color:#15803D">● Online</span></td><td><span class="dot" style="background:#0E7490" title="Charging">1</span><span class="dot" style="background:#0E7490" title="Charging">2</span></td><td>Delta · DC Wallbox 50</td><td>3.1.0 <span style="color:#1D4ED8;font-size:12px;font-weight:600">↑ 3.1.1</span></td><td style="text-align:right">46.5 kW</td><td>⋯</td></tr>
+<tr><td><input type="checkbox" aria-label="Select BLR-KOR-014"></td><td><a class="id" href="ChargePointDetail.dc.html">BLR-KOR-014</a></td><td>Koramangala Mall</td><td><span class="pill" style="background:#DBEAFE;color:#1D4ED8">1.6</span></td><td><span class="pill" style="background:#DCFCE7;color:#15803D">● Online</span></td><td><span class="dot" style="background:#15803D" title="Available">1</span><span class="dot" style="background:#2563EB" title="Preparing">2</span></td><td>Exicom · AC22</td><td>2.0.4</td><td style="text-align:right">0 kW</td><td>⋯</td></tr>
+<tr><td><input type="checkbox" aria-label="Select BLR-WF-007"></td><td><a class="id" href="ChargePointDetail.dc.html">BLR-WF-007</a></td><td>Whitefield Tech Park</td><td><span class="pill" style="background:#F3E8FF;color:#7E22CE">2.1</span></td><td><span class="pill" style="background:#DCFCE7;color:#15803D">● Online</span></td><td><span class="dot" style="background:#0E7490" title="Charging">1</span><span class="dot" style="background:#15803D" title="Available">2</span></td><td>Kempower · S-Series 150</td><td>4.2.1</td><td style="text-align:right">58 kW</td><td>⋯</td></tr>
+<tr><td><input type="checkbox" aria-label="Select BLR-HSR-003"></td><td><a class="id" href="ChargePointDetail.dc.html">BLR-HSR-003</a></td><td>HSR Layout</td><td><span class="pill" style="background:#DBEAFE;color:#1D4ED8">1.6</span></td><td><span class="pill" style="background:#FEE2E2;color:#B91C1C">○ Offline 42 min</span></td><td><span class="dot" style="background:#6B7280" title="Unavailable">1</span></td><td>Servotech · AC7</td><td>1.2.0</td><td style="text-align:right">—</td><td>⋯</td></tr>
+<tr><td><input type="checkbox" aria-label="Select BLR-IND-021"></td><td><a class="id" href="ChargePointDetail.dc.html">BLR-IND-021</a></td><td>Indiranagar</td><td><span class="pill" style="background:#E0E7FF;color:#4338CA">2.0.1</span></td><td><span class="pill" style="background:#DCFCE7;color:#15803D">● Online</span></td><td><span class="dot" style="background:#B91C1C" title="Faulted">1</span><span class="dot" style="background:#15803D" title="Available">2</span></td><td>Delta · AC Max</td><td>3.0.7</td><td style="text-align:right">0 kW</td><td>⋯</td></tr>
+</tbody></table>
+</div>
+<div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#64748B"><span>Rows per page: 25 ▾</span><span style="display:flex;gap:6px"><button class="btn" style="height:32px" disabled>Previous</button><button class="btn" style="height:32px" disabled>Next</button></span></div>
+
+<div class="card" style="padding:18px;display:flex;flex-direction:column;gap:10px">
+<div style="font-weight:700">Add charge point · slide-over form</div>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;font-size:12px;font-weight:600">
+<label>Charge point ID<input class="sel" style="display:block;width:100%;box-sizing:border-box;margin-top:4px" value="BLR-NEW-001"></label>
+<label>Site<select class="sel" style="display:block;width:100%;margin-top:4px"><option>MG Road Hub</option></select></label>
+<label>OCPP version<select class="sel" style="display:block;width:100%;margin-top:4px"><option>1.6</option><option>2.0.1</option><option>2.1</option></select></label>
+<label>Security profile<select class="sel" style="display:block;width:100%;margin-top:4px"><option>2 · TLS + Basic auth</option><option>3 · TLS + client certificate</option><option>1 · Basic auth</option></select></label>
+</div>
+<div style="font-size:13px;color:#64748B;line-height:1.5">On save the console shows the WebSocket URL <code style="background:#EEF1F5;padding:1px 6px;border-radius:5px">wss://csms.example.com/ocpp/1.6/BLR-NEW-001</code> and the generated Basic-auth password once, with a copy button. The charge point is <b>Accepted</b> on first boot; unknown IDs are <b>Pending</b> until approved here.</div>
+</div>
+
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

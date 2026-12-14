@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tariffs and pricing</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#0F172A;background:#F1F5F9}
+.card{background:#fff;border:1px solid #E2E8F0;border-radius:12px;padding:18px}
+.lbl{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#64748B}
+.t{border-collapse:separate;border-spacing:0;overflow:clip;width:100%;font-size:14px}
+.t th{text-align:left;font-weight:600;font-size:12px;color:#64748B;padding:10px 12px;border-bottom:1px solid #E2E8F0;background:#F8FAFC}
+.t td{padding:11px 12px;border-bottom:1px solid #E2E8F0}
+.t tbody tr:last-child td{border-bottom:0}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;white-space:nowrap}
+.btn{font:600 14px Inter;height:40px;padding:0 16px;border-radius:8px;border:1px solid #CBD5E1;background:#fff;color:#0F172A;cursor:pointer}
+.in{font:14px Inter;height:40px;padding:0 12px;border-radius:8px;border:1px solid #C5CBD6;background:#fff;width:100%;box-sizing:border-box;margin-top:4px}
+label{font-size:12px;font-weight:600;display:block}
+</style>
+</helmet>
+<div style="display:flex;flex-wrap:wrap;min-height:1200px">
+<dc-import name="Sidebar" active="tariffs" hint-size="248px,1200px"></dc-import>
+<div style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column">
+<dc-import name="Topbar" hint-size="100%,56px"></dc-import>
+<main style="padding:24px 28px;display:flex;flex-direction:column;gap:16px">
+
+<div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px">
+<div><h1 style="margin:0;font-size:24px">Tariffs</h1><div style="color:#64748B;font-size:14px;margin-top:2px">Price rules assigned to sites, charge points or token groups</div></div>
+<button class="btn" style="background:#047857;color:#fff;border-color:#047857">+ New tariff</button>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px">
+<div class="card" style="border:2px solid #047857"><div style="display:flex;justify-content:space-between"><b>Standard AC</b><span class="pill" style="background:#DBEAFE;color:#1D4ED8">4 sites</span></div><div style="font-size:30px;font-weight:700;margin:8px 0">₹15.00 <span style="font-size:14px;color:#64748B;font-weight:500">/ kWh</span></div><div style="font-size:13px;color:#64748B;line-height:1.6">Idle ₹2/min after 15 min · session fee ₹5 · GST 18%</div></div>
+<div class="card"><div style="display:flex;justify-content:space-between"><b>Peak DC</b><span class="pill" style="background:#DBEAFE;color:#1D4ED8">2 sites</span></div><div style="font-size:30px;font-weight:700;margin:8px 0">₹24.00 <span style="font-size:14px;color:#64748B;font-weight:500">/ kWh</span></div><div style="font-size:13px;color:#64748B;line-height:1.6">Mon–Fri 18:00–22:00 · idle ₹5/min</div></div>
+<div class="card"><div style="display:flex;justify-content:space-between"><b>Fleet flat</b><span class="pill" style="background:#DBEAFE;color:#1D4ED8">1 group</span></div><div style="font-size:30px;font-weight:700;margin:8px 0">₹12.00 <span style="font-size:14px;color:#64748B;font-weight:500">/ kWh</span></div><div style="font-size:13px;color:#64748B;line-height:1.6">Token group FLEET-A</div></div>
+</div>
+
+<div style="display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:14px;align-items:start">
+<div class="card" style="display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;justify-content:space-between;align-items:center"><div style="font-size:16px;font-weight:700">Edit tariff · Standard AC</div><span style="font-size:12px;color:#64748B">Version 4 · saved 2 days ago</span></div>
+<div style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px"><label>Name<input class="in" value="Standard AC"></label><label>Currency<select class="in"><option>INR</option></select></label><label>Tax rate (%)<input class="in" value="18"></label></div>
+<div class="lbl" style="margin-top:6px">Pricing elements — first matching element applies</div>
+<table class="t" style="border:1px solid #E2E8F0;border-radius:10px">
+<thead><tr><th scope="col" style="width:22%">Component</th><th scope="col" style="width:16%">Price</th><th scope="col" style="width:16%">Step</th><th scope="col" style="width:38%">When</th><th scope="col" style="width:8%"><br></th></tr></thead>
+<tbody>
+<tr><td>Energy</td><td>₹15.00 / kWh</td><td>1 Wh</td><td>Always</td><td>✕</td></tr>
+<tr><td>Parking time</td><td>₹2.00 / min</td><td>1 min</td><td>After 15 min idle</td><td>✕</td></tr>
+<tr><td>Flat fee</td><td>₹5.00</td><td>—</td><td>Per session</td><td>✕</td></tr>
+</tbody></table>
+<button class="btn" style="align-self:flex-start;height:34px;font-size:13px">+ Add element</button>
+<div style="font-size:12px;color:#64748B;line-height:1.5">Restrictions per element: time window, days, kWh range, kW range, duration. On 2.1 charge points the tariff is pushed to the station; on 2.0.1 and 1.6 the CSMS prices and sends cost updates.</div>
+<div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn">Discard</button><button class="btn" style="background:#047857;color:#fff;border-color:#047857">Save as version 5</button></div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:14px">
+<div class="card"><div class="lbl" style="margin-bottom:8px">Price simulator</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><label>Energy (kWh)<input class="in" value="20"></label><label>Duration (min)<input class="in" value="75"></label></div>
+<div style="font-family:ui-monospace,Consolas,monospace;font-size:13px;line-height:1.8;margin-top:12px;background:#F1F5F9;border-radius:8px;padding:12px">Energy 20 × ₹15.00 ........ ₹300.00<br>Idle 30 min × ₹2 .......... ₹60.00<br>Session fee ................ ₹5.00<br>GST 18% .................... ₹65.70<br><b>Total ...................... ₹430.70</b></div></div>
+<div class="card"><div class="lbl" style="margin-bottom:8px">Assigned to</div><div style="display:flex;flex-wrap:wrap;gap:6px;font-size:13px"><span class="pill" style="background:#ECFDF5;color:#047857">MG Road Hub</span><span class="pill" style="background:#ECFDF5;color:#047857">Koramangala Mall</span><span class="pill" style="background:#ECFDF5;color:#047857">HSR Layout</span><span class="pill" style="background:#ECFDF5;color:#047857">Indiranagar</span></div><button class="btn" style="margin-top:12px;height:34px;font-size:13px">Change assignments</button></div>
+</div>
+</div>
+
+<div class="card" style="padding:0"><div style="display:flex;justify-content:space-between;align-items:center;padding:16px 18px 6px"><div class="lbl">Invoices and charge detail records</div><button class="btn" style="height:32px;font-size:13px">Export CDRs</button></div><table class="t">
+<thead><tr><th scope="col" style="width:14%">CDR</th><th scope="col" style="width:20%">Start</th><th scope="col" style="width:14%;text-align:right">kWh</th><th scope="col" style="width:16%;text-align:right">Total</th><th scope="col" style="width:20%">Token</th><th scope="col" style="width:16%;text-align:right">Receipt</th></tr></thead>
+<tbody>
+<tr><td>CDR-9921</td><td>13 Dec 14:02</td><td style="text-align:right">12.4</td><td style="text-align:right">₹186.00</td><td>RFID-8841</td><td style="text-align:right"><a href="#" style="color:#047857;font-weight:600;text-decoration:none">PDF</a></td></tr>
+<tr><td>CDR-9920</td><td>13 Dec 11:10</td><td style="text-align:right">18.2</td><td style="text-align:right">₹273.00</td><td>RFID-7001</td><td style="text-align:right"><a href="#" style="color:#047857;font-weight:600;text-decoration:none">PDF</a></td></tr>
+<tr><td>CDR-9919</td><td>13 Dec 10:05</td><td style="text-align:right">7.1</td><td style="text-align:right">₹106.50</td><td>APP-u0457</td><td style="text-align:right"><a href="#" style="color:#047857;font-weight:600;text-decoration:none">PDF</a></td></tr>
+</tbody></table></div>
+
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1200}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

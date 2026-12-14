@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Firmware, diagnostics and certificates</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#0F172A;background:#F1F5F9}
+.card{background:#fff;border:1px solid #E2E8F0;border-radius:12px;padding:18px}
+.lbl{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#64748B}
+.t{border-collapse:separate;border-spacing:0;overflow:clip;width:100%;font-size:14px}
+.t th{text-align:left;font-weight:600;font-size:12px;color:#64748B;padding:10px 12px;border-bottom:1px solid #E2E8F0;background:#F8FAFC}
+.t td{padding:11px 12px;border-bottom:1px solid #E2E8F0}
+.t tbody tr:last-child td{border-bottom:0}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;white-space:nowrap}
+.btn{font:600 14px Inter;height:40px;padding:0 16px;border-radius:8px;border:1px solid #CBD5E1;background:#fff;color:#0F172A;cursor:pointer}
+.sel{font:14px Inter;height:40px;padding:0 12px;border-radius:8px;border:1px solid #CBD5E1;background:#fff}
+</style>
+</helmet>
+<div style="display:flex;flex-wrap:wrap;min-height:1200px">
+<dc-import name="Sidebar" active="fw" hint-size="248px,1200px"></dc-import>
+<div style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column">
+<dc-import name="Topbar" hint-size="100%,56px"></dc-import>
+<main style="padding:24px 28px;display:flex;flex-direction:column;gap:16px">
+
+<div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px">
+<div><h1 style="margin:0;font-size:24px">Maintenance</h1><div style="color:#64748B;font-size:14px;margin-top:2px">Firmware roll-outs, logs, certificates and security events</div></div>
+<div style="display:flex;gap:8px"><button class="btn">Upload firmware</button><button class="btn" style="background:#047857;color:#fff;border-color:#047857">+ New campaign</button></div>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start">
+<div class="card" style="padding:0"><div style="padding:16px 18px 6px" class="lbl">Firmware images</div><table class="t">
+<thead><tr><th scope="col" style="width:40%">File</th><th scope="col" style="width:20%">Vendor</th><th scope="col" style="width:16%">Version</th><th scope="col" style="width:24%">Signature</th></tr></thead>
+<tbody>
+<tr><td>delta-dcw-3.1.1.bin</td><td>Delta</td><td>3.1.1</td><td><span class="pill" style="background:#DCFCE7;color:#15803D">Signed</span></td></tr>
+<tr><td>abb-terra-1.9.0.bin</td><td>ABB</td><td>1.9.0</td><td><span class="pill" style="background:#DCFCE7;color:#15803D">Signed</span></td></tr>
+<tr><td>exicom-ac22-2.1.0.bin</td><td>Exicom</td><td>2.1.0</td><td><span class="pill" style="background:#FEF3C7;color:#92400E">Unsigned</span></td></tr>
+</tbody></table></div>
+<div class="card" style="display:flex;flex-direction:column;gap:12px"><div class="lbl">Campaign · Delta 3.1.1 roll-out</div>
+<div style="display:flex;align-items:center;gap:12px"><span style="flex:1;height:12px;background:#E8ECF1;border-radius:6px"><span style="display:block;width:35%;height:100%;background:#10B981;border-radius:6px"></span></span><b>2 of 6</b></div>
+<div style="font-size:14px;line-height:1.7">Batch size 2 · started 13 Dec 02:00<br>Downloaded 2 · Installing 1 · Waiting 3 · Failed 0</div>
+<div style="display:flex;gap:8px"><button class="btn" style="height:34px;font-size:13px">Pause</button><button class="btn" style="height:34px;font-size:13px;color:#B91C1C;border-color:#F3C4C4">Cancel</button></div></div>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start">
+<div class="card" style="display:flex;flex-direction:column;gap:12px"><div class="lbl">Request diagnostics</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:12px;font-weight:600"><label>Charge point<select class="sel" style="display:block;width:100%;margin-top:4px"><option>BLR-MG-002</option></select></label><label>Log type<select class="sel" style="display:block;width:100%;margin-top:4px"><option>Diagnostics log</option><option>Security log</option></select></label></div>
+<button class="btn" style="align-self:flex-start;background:#047857;color:#fff;border-color:#047857">Request log</button>
+<table class="t" style="border:1px solid #E2E8F0;border-radius:10px"><thead><tr><th scope="col" style="width:50%">File</th><th scope="col" style="width:20%">Size</th><th scope="col" style="width:30%;text-align:right">Received</th></tr></thead><tbody><tr><td>diag-2026-12-12.zip</td><td>1.2 MB</td><td style="text-align:right">12 Dec</td></tr><tr><td>security.log</td><td>86 KB</td><td style="text-align:right">10 Dec</td></tr></tbody></table></div>
+<div class="card" style="padding:0"><div style="padding:16px 18px 6px" class="lbl">Certificates</div><table class="t">
+<thead><tr><th scope="col" style="width:38%">Type</th><th scope="col" style="width:26%">Expires</th><th scope="col" style="width:36%">Status</th></tr></thead>
+<tbody>
+<tr><td>CSMS server certificate</td><td>01 Mar 2027</td><td><span class="pill" style="background:#DCFCE7;color:#15803D">Valid</span></td></tr>
+<tr><td>V2G root</td><td>01 Jan 2030</td><td><span class="pill" style="background:#DCFCE7;color:#15803D">Valid</span></td></tr>
+<tr><td>BLR-MG-002 client</td><td>30 Dec 2026</td><td><span class="pill" style="background:#FEF3C7;color:#92400E">Expires in 17 days</span> <button class="btn" style="height:28px;font-size:12px;margin-left:6px">Renew</button></td></tr>
+</tbody></table></div>
+</div>
+
+<div class="card" style="padding:0"><div style="padding:16px 18px 6px" class="lbl">Security events</div><table class="t">
+<thead><tr><th scope="col" style="width:18%">Time</th><th scope="col" style="width:20%">Charge point</th><th scope="col" style="width:34%">Event</th><th scope="col" style="width:28%">Detail</th></tr></thead>
+<tbody>
+<tr><td>13 Dec 09:12</td><td>BLR-IND-021</td><td><span class="pill" style="background:#FEE2E2;color:#B91C1C">FailedToAuthenticateAtCsms</span></td><td>Wrong password ×3</td></tr>
+<tr><td>12 Dec 22:40</td><td>BLR-HSR-003</td><td><span class="pill" style="background:#FEE2E2;color:#B91C1C">InvalidFirmwareSignature</span></td><td>Image 3.1.1</td></tr>
+<tr><td>10 Dec 04:02</td><td>BLR-MG-002</td><td><span class="pill" style="background:#DBEAFE;color:#1D4ED8">SettingSystemTime</span></td><td>NTP sync</td></tr>
+</tbody></table></div>
+
+<div class="card"><div class="lbl" style="margin-bottom:8px">Config templates · applied automatically at boot</div><div style="font-size:14px;line-height:1.7">ABB Terra defaults (1.6): HeartbeatInterval 300, MeterValueSampleInterval 60<br>Delta DC 2.0.1: OCPPCommCtrlr.HeartbeatInterval 300</div></div>
+
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1200}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

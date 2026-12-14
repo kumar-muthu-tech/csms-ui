@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Design system and information architecture</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#0F172A}
+.t{border-collapse:separate;border-spacing:0;overflow:clip;width:100%;border:1px solid #E2E8F0;border-radius:10px;font-size:13px}
+.t th{text-align:left;font-weight:600;color:#64748B;padding:9px 12px;border-bottom:1px solid #E2E8F0;background:#F8FAFC}
+.t td{padding:10px 12px;border-bottom:1px solid #E2E8F0}
+.t tbody tr:last-child td{border-bottom:0}
+</style>
+</helmet>
+<div style="width:1440px;box-sizing:border-box;padding:56px 64px;background:#F1F5F9;display:flex;flex-direction:column;gap:40px">
+
+<div style="display:flex;flex-direction:column;gap:10px">
+<div style="font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#047857">CSMS Console · UI/UX design v1</div>
+<h1 style="margin:0;font-size:44px;line-height:1.1;font-weight:700">Operate every charge point, on OCPP 1.6 and 2.x, from one console.</h1>
+<p style="margin:0;max-width:880px;font-size:16px;line-height:1.55;color:#64748B">A version-neutral back-office for charge point operators. One vocabulary for operators — the console hides whether a charge point speaks OCPP 1.6 or 2.0.1/2.1 and shows the version only where it changes what you can do. Every screen below maps to endpoints in the CSMS OpenAPI spec.</p>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px">
+<div style="background:#fff;border:1px solid #E2E8F0;border-radius:12px;padding:18px"><div style="font-weight:700;margin-bottom:6px">1 · Status first</div><div style="font-size:13px;line-height:1.5;color:#64748B">Colour and a text label always travel together. Faults and offline CPs surface at the top of every list.</div></div>
+<div style="background:#fff;border:1px solid #E2E8F0;border-radius:12px;padding:18px"><div style="font-weight:700;margin-bottom:6px">2 · Commands are asynchronous</div><div style="font-size:13px;line-height:1.5;color:#64748B">Every remote action returns “queued → sent → accepted/rejected/timeout” in a toast and the Commands log.</div></div>
+<div style="background:#fff;border:1px solid #E2E8F0;border-radius:12px;padding:18px"><div style="font-weight:700;margin-bottom:6px">3 · Version-aware, not version-noisy</div><div style="font-size:13px;line-height:1.5;color:#64748B">A small OCPP chip on each CP. 2.x-only features (display messages, V2X, monitoring) show a “2.x” tag and disable on 1.6 with a reason.</div></div>
+<div style="background:#fff;border:1px solid #E2E8F0;border-radius:12px;padding:18px"><div style="font-weight:700;margin-bottom:6px">4 · Safe by default</div><div style="font-size:13px;line-height:1.5;color:#64748B">Destructive actions (reset, stop, firmware, delete) confirm with the target named, and are written to the audit log.</div></div>
+</div>
+
+<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px">
+
+<div style="background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:16px">
+<div style="font-weight:700;font-size:16px">Colour tokens</div>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;font-size:12px">
+<div><div style="height:56px;border-radius:8px;background:#047857"></div><div style="margin-top:6px;font-weight:600">Brand</div><div style="color:#64748B">#047857 · actions</div></div>
+<div><div style="height:56px;border-radius:8px;background:#10B981"></div><div style="margin-top:6px;font-weight:600">Brand light</div><div style="color:#64748B">#10B981 · charts</div></div>
+<div><div style="height:56px;border-radius:8px;background:#0F172A"></div><div style="margin-top:6px;font-weight:600">Sidebar</div><div style="color:#64748B">#0F172A</div></div>
+<div><div style="height:56px;border-radius:8px;background:#F1F5F9;border:1px solid #E2E8F0"></div><div style="margin-top:6px;font-weight:600">Canvas</div><div style="color:#64748B">#F1F5F9</div></div>
+<div><div style="height:56px;border-radius:8px;background:#15803D"></div><div style="margin-top:6px;font-weight:600">Success</div><div style="color:#64748B">#15803D</div></div>
+<div><div style="height:56px;border-radius:8px;background:#B45309"></div><div style="margin-top:6px;font-weight:600">Warning</div><div style="color:#64748B">#B45309</div></div>
+<div><div style="height:56px;border-radius:8px;background:#B91C1C"></div><div style="margin-top:6px;font-weight:600">Critical</div><div style="color:#64748B">#B91C1C</div></div>
+<div><div style="height:56px;border-radius:8px;background:#1D4ED8"></div><div style="margin-top:6px;font-weight:600">Info</div><div style="color:#64748B">#1D4ED8</div></div>
+</div>
+<div style="font-weight:600;font-size:13px;margin-top:4px">Connector status (OCPP) — colour + label + icon shape</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px;font-size:12px;font-weight:600">
+<span style="padding:4px 10px;border-radius:99px;background:#DCFCE7;color:#15803D">● Available</span>
+<span style="padding:4px 10px;border-radius:99px;background:#DBEAFE;color:#1D4ED8">▲ Preparing</span>
+<span style="padding:4px 10px;border-radius:99px;background:#CFFAFE;color:#0E7490">⚡ Charging</span>
+<span style="padding:4px 10px;border-radius:99px;background:#FEF3C7;color:#92400E">❚❚ Suspended</span>
+<span style="padding:4px 10px;border-radius:99px;background:#EDE9FE;color:#6D28D9">◆ Reserved</span>
+<span style="padding:4px 10px;border-radius:99px;background:#E5E7EB;color:#4B5563">○ Unavailable</span>
+<span style="padding:4px 10px;border-radius:99px;background:#FEE2E2;color:#B91C1C">✖ Faulted</span>
+</div>
+</div>
+
+<div style="background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:14px">
+<div style="font-weight:700;font-size:16px">Type & spacing</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;align-items:baseline;gap:16px"><span style="width:90px;font-size:12px;color:#64748B">Page title</span><span style="font-size:24px;font-weight:700">Charge points</span></div>
+<div style="display:flex;align-items:baseline;gap:16px"><span style="width:90px;font-size:12px;color:#64748B">Section</span><span style="font-size:16px;font-weight:700">Recent commands</span></div>
+<div style="display:flex;align-items:baseline;gap:16px"><span style="width:90px;font-size:12px;color:#64748B">Body</span><span style="font-size:14px">BLR-MG-002 reconnected at 08:12</span></div>
+<div style="display:flex;align-items:baseline;gap:16px"><span style="width:90px;font-size:12px;color:#64748B">Label</span><span style="font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#64748B">Energy today</span></div>
+<div style="display:flex;align-items:baseline;gap:16px"><span style="width:90px;font-size:12px;color:#64748B">KPI number</span><span style="font-size:30px;font-weight:700">412 kWh</span></div>
+<div style="display:flex;align-items:baseline;gap:16px"><span style="width:90px;font-size:12px;color:#64748B">Mono</span><span style="font-size:13px;font-family:ui-monospace,Consolas,monospace;background:#EEF1F5;padding:2px 6px;border-radius:5px">[2,"a91","Heartbeat",{}]</span></div>
+</div>
+<div style="font-size:13px;line-height:1.6;color:#64748B">Inter · 4 px spacing grid (4/8/12/16/24/40) · radius 8 controls, 12–14 cards · 1 px #E2E8F0 borders, no shadows except modals · content max-width 1200, tables full-bleed in card.</div>
+</div>
+</div>
+
+<div style="background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:18px">
+<div style="font-weight:700;font-size:16px">Components</div>
+<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:28px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<div style="font-size:12px;font-weight:600;color:#64748B">BUTTONS</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<button style="font:600 14px Inter;height:40px;padding:0 16px;border-radius:8px;border:0;background:#047857;color:#fff">Primary</button>
+<button style="font:600 14px Inter;height:40px;padding:0 16px;border-radius:8px;border:1px solid #CBD5E1;background:#fff;color:#0F172A">Secondary</button>
+<button style="font:600 14px Inter;height:40px;padding:0 16px;border-radius:8px;border:1px solid #F3C4C4;background:#fff;color:#B91C1C">Destructive</button>
+<button style="font:600 14px Inter;height:40px;padding:0 16px;border-radius:8px;border:0;background:#E5E7EB;color:#6B7280" disabled>Disabled</button>
+</div>
+<div style="font-size:12px;font-weight:600;color:#64748B;margin-top:4px">FIELDS</div>
+<label style="font-size:12px;font-weight:600">Charge point ID<input value="BLR-MG-001" style="display:block;margin-top:4px;width:100%;box-sizing:border-box;height:40px;border:1px solid #C5CBD6;border-radius:8px;padding:0 12px;font:14px Inter"></label>
+<label style="font-size:12px;font-weight:600">Max current (A)<input value="" placeholder="e.g. 32" style="display:block;margin-top:4px;width:100%;box-sizing:border-box;height:40px;border:2px solid #B91C1C;border-radius:8px;padding:0 12px;font:14px Inter"><span style="display:block;margin-top:4px;color:#B91C1C;font-weight:400">Required — enter a number between 6 and 80.</span></label>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px">
+<div style="font-size:12px;font-weight:600;color:#64748B">KPI CARD</div>
+<div style="border:1px solid #E2E8F0;border-radius:12px;padding:16px"><div style="font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#64748B">Active sessions</div><div style="font-size:30px;font-weight:700;margin-top:4px">14</div><div style="font-size:12px;color:#15803D;font-weight:600">▲ 3 vs. same time yesterday</div></div>
+<div style="font-size:12px;font-weight:600;color:#64748B;margin-top:4px">TOAST — COMMAND LIFECYCLE</div>
+<div style="background:#0F172A;color:#fff;border-radius:10px;padding:12px 14px;font-size:13px;line-height:1.5"><b>Reset sent to BLR-MG-002</b><br><span style="color:#9FB8B6">Queued → Sent → <span style="color:#6EE7B7">Accepted</span> · 1.2 s · <u>View in Commands</u></span></div>
+<div style="font-size:12px;font-weight:600;color:#64748B;margin-top:4px">VERSION CHIPS</div>
+<div style="display:flex;gap:8px;font-size:12px;font-weight:600"><span style="padding:3px 9px;border-radius:99px;background:#DBEAFE;color:#1D4ED8">OCPP 1.6</span><span style="padding:3px 9px;border-radius:99px;background:#E0E7FF;color:#4338CA">OCPP 2.0.1</span><span style="padding:3px 9px;border-radius:99px;background:#F3E8FF;color:#7E22CE">OCPP 2.1</span><span style="padding:3px 9px;border-radius:6px;background:#F3F4F6;color:#4B5563">2.x only</span></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px">
+<div style="font-size:12px;font-weight:600;color:#64748B">TABLE (row hover, click opens detail)</div>
+<table class="t">
+<thead><tr><th scope="col" style="width:40%">Charge point</th><th scope="col" style="width:30%">Status</th><th scope="col" style="width:30%;text-align:right">Power</th></tr></thead>
+<tbody>
+<tr><td style="font-weight:600">BLR-MG-001</td><td><span style="color:#0E7490;font-weight:600">⚡ Charging</span></td><td style="text-align:right">7.2 kW</td></tr>
+<tr><td style="font-weight:600">BLR-KOR-014</td><td><span style="color:#15803D;font-weight:600">● Available</span></td><td style="text-align:right">0 kW</td></tr>
+<tr><td style="font-weight:600">BLR-IND-021</td><td><span style="color:#B91C1C;font-weight:600">✖ Faulted</span></td><td style="text-align:right">0 kW</td></tr>
+</tbody></table>
+<div style="font-size:12px;line-height:1.5;color:#64748B">Numbers right-aligned, IDs semibold, sticky header on scroll, 44 px row height, bulk-select checkbox column on list pages.</div>
+</div>
+</div>
+</div>
+
+<div style="background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:16px">
+<div style="font-weight:700;font-size:16px">Information architecture — side menu → pages → API</div>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;font-size:13px;line-height:1.55">
+<div><div style="font-weight:700;color:#047857;margin-bottom:4px">OPERATE</div>Dashboard — <span style="color:#64748B">/dashboard/summary</span><br>Live map — <span style="color:#64748B">/sites?near</span><br>Charge points — <span style="color:#64748B">/charge-points</span><br>&nbsp;&nbsp;└ detail: 9 tabs<br>Sessions — <span style="color:#64748B">/transactions</span><br>Reservations — <span style="color:#64748B">/reservations</span><br>Alarms — <span style="color:#64748B">/alarms</span></div>
+<div><div style="font-weight:700;color:#047857;margin-bottom:4px">CUSTOMERS & PRICING</div>ID tokens — <span style="color:#64748B">/id-tokens</span><br>Users & roles — <span style="color:#64748B">/users</span><br>Tariffs — <span style="color:#64748B">/tariffs</span><br>Invoices / CDRs — <span style="color:#64748B">/reports/cdr</span><br><div style="font-weight:700;color:#047857;margin:8px 0 4px">SMART CHARGING</div>Load management — <span style="color:#64748B">/sites/{id}/load-management</span><br>Charging profiles — <span style="color:#64748B">/charging-profile-templates</span></div>
+<div><div style="font-weight:700;color:#047857;margin-bottom:4px">MAINTENANCE</div>Firmware — <span style="color:#64748B">/firmware, /firmware-campaigns</span><br>Diagnostics & logs — <span style="color:#64748B">…/diagnostics</span><br>Config templates — <span style="color:#64748B">/configuration-templates</span><br>Certificates — <span style="color:#64748B">/certificates</span><br>Security events — <span style="color:#64748B">/security-events</span><br><div style="font-weight:700;color:#047857;margin:8px 0 4px">INSIGHTS</div>Reports — <span style="color:#64748B">/reports/*</span><br>Audit log — <span style="color:#64748B">/audit-logs</span></div>
+<div><div style="font-weight:700;color:#047857;margin-bottom:4px">ADMIN</div>Organizations & sites — <span style="color:#64748B">/organizations, /sites</span><br>Webhooks & API keys — <span style="color:#64748B">/webhooks, /api-keys</span><br>Settings — <span style="color:#64748B">/settings</span><br><div style="font-weight:700;color:#047857;margin:8px 0 4px">GLOBAL</div>Top bar: global search, org switcher, notifications, profile<br>Command centre: every remote action → <span style="color:#64748B">/commands</span></div>
+</div>
+</div>
+
+<div style="background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:12px">
+<div style="font-weight:700;font-size:16px">Roles and what they see</div>
+<table class="t">
+<thead><tr><th scope="col" style="width:20%">Role</th><th scope="col" style="width:16%">View</th><th scope="col" style="width:16%">Remote control</th><th scope="col" style="width:16%">Tariffs</th><th scope="col" style="width:16%">Firmware & certs</th><th scope="col" style="width:16%">Users & org</th></tr></thead>
+<tbody>
+<tr><th scope="row" style="padding:10px 12px;text-align:left;border-bottom:1px solid #E2E8F0">Super admin</th><td>All orgs</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><th scope="row" style="padding:10px 12px;text-align:left;border-bottom:1px solid #E2E8F0">Org admin</th><td>Own org</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Own org</td></tr>
+<tr><th scope="row" style="padding:10px 12px;text-align:left;border-bottom:1px solid #E2E8F0">Operator</th><td>Own org</td><td>Yes</td><td>View</td><td>—</td><td>—</td></tr>
+<tr><th scope="row" style="padding:10px 12px;text-align:left;border-bottom:1px solid #E2E8F0">Support</th><td>Own org</td><td>Start/stop, unlock</td><td>View</td><td>—</td><td>—</td></tr>
+<tr><th scope="row" style="padding:10px 12px;text-align:left">Viewer</th><td>Own org</td><td>—</td><td>View</td><td>—</td><td>—</td></tr>
+</tbody></table>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1960}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

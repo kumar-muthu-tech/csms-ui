@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ID tokens and users</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#0F172A;background:#F1F5F9}
+.card{background:#fff;border:1px solid #E2E8F0;border-radius:12px;padding:18px}
+.lbl{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#64748B}
+.t{border-collapse:separate;border-spacing:0;overflow:clip;width:100%;font-size:14px}
+.t th{text-align:left;font-weight:600;font-size:12px;color:#64748B;padding:10px 12px;border-bottom:1px solid #E2E8F0;background:#F8FAFC}
+.t td{padding:11px 12px;border-bottom:1px solid #E2E8F0}
+.t tbody tr:last-child td{border-bottom:0}.t tbody tr:hover{background:#F8FAFB}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;white-space:nowrap}
+.btn{font:600 14px Inter;height:40px;padding:0 16px;border-radius:8px;border:1px solid #CBD5E1;background:#fff;color:#0F172A;cursor:pointer}
+.sel{font:14px Inter;height:40px;padding:0 12px;border-radius:8px;border:1px solid #CBD5E1;background:#fff}
+</style>
+</helmet>
+<div style="display:flex;flex-wrap:wrap;min-height:1150px">
+<dc-import name="Sidebar" active="tokens" hint-size="248px,1150px"></dc-import>
+<div style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column">
+<dc-import name="Topbar" hint-size="100%,56px"></dc-import>
+<main style="padding:24px 28px;display:flex;flex-direction:column;gap:16px">
+
+<div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px">
+<div><h1 style="margin:0;font-size:24px">ID tokens</h1><div style="color:#64748B;font-size:14px;margin-top:2px">RFID cards, app tokens and eMAIDs for Plug &amp; Charge</div></div>
+<div style="display:flex;gap:8px"><button class="btn">Test authorization</button><button class="btn" style="background:#047857;color:#fff;border-color:#047857">+ Register token</button></div>
+</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><input class="sel" aria-label="Search tokens" placeholder="Search token or user" style="width:280px"><select class="sel" aria-label="Status"><option>All statuses</option><option>Accepted</option><option>Blocked</option><option>Expired</option></select><select class="sel" aria-label="Type"><option>All types</option><option>ISO14443</option><option>Central</option><option>eMAID</option></select></div>
+
+<div class="card" style="padding:0;overflow-x:auto"><table class="t" style="min-width:860px">
+<thead><tr><th scope="col" style="width:20%">Token</th><th scope="col" style="width:12%">Type</th><th scope="col" style="width:16%">User</th><th scope="col" style="width:12%">Group</th><th scope="col" style="width:12%">Status</th><th scope="col" style="width:12%">Expires</th><th scope="col" style="width:16%;text-align:right">Action</th></tr></thead>
+<tbody>
+<tr><td><b>RFID-8841</b></td><td>ISO14443</td><td>Arjun K</td><td>FLEET-A</td><td><span class="pill" style="background:#DCFCE7;color:#15803D">Accepted</span></td><td>30 Jun 2027</td><td style="text-align:right"><button class="btn" style="height:30px;font-size:13px;color:#B91C1C;border-color:#F3C4C4">Block</button></td></tr>
+<tr><td><b>APP-u1932</b></td><td>Central</td><td>Meera S</td><td>—</td><td><span class="pill" style="background:#DCFCE7;color:#15803D">Accepted</span></td><td>—</td><td style="text-align:right"><button class="btn" style="height:30px;font-size:13px;color:#B91C1C;border-color:#F3C4C4">Block</button></td></tr>
+<tr><td><b>RFID-2210</b></td><td>ISO14443</td><td>Van 4</td><td>FLEET-A</td><td><span class="pill" style="background:#FEE2E2;color:#B91C1C">Blocked</span></td><td>31 Dec 2026</td><td style="text-align:right"><button class="btn" style="height:30px;font-size:13px">Unblock</button></td></tr>
+<tr><td><b>eMAID-IN*TRX*E1</b></td><td>eMAID</td><td>Plug &amp; Charge</td><td>—</td><td><span class="pill" style="background:#DCFCE7;color:#15803D">Accepted</span></td><td>01 Jan 2028</td><td style="text-align:right"><button class="btn" style="height:30px;font-size:13px;color:#B91C1C;border-color:#F3C4C4">Block</button></td></tr>
+</tbody></table></div>
+
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px">
+<div class="card"><div class="lbl" style="margin-bottom:8px">Authorization dry run</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:12px;font-weight:600"><label>Token<input class="sel" style="display:block;width:100%;box-sizing:border-box;margin-top:4px" value="RFID-2210"></label><label>Charge point<select class="sel" style="display:block;width:100%;margin-top:4px"><option>BLR-MG-002</option></select></label></div><div style="margin-top:12px;padding:12px;border-radius:8px;background:#FEE2E2;color:#B91C1C;font-size:14px"><b>Blocked</b> — token is blocked since 12 Dec. The charge point would show “Not authorized”.</div></div>
+<div class="card"><div class="lbl" style="margin-bottom:8px">Local authorization list</div><div style="font-size:14px;line-height:1.6;margin-bottom:12px">Offline-capable tokens stored on a charge point. Push a full list or only changes.</div><div style="display:flex;gap:8px;flex-wrap:wrap"><select class="sel" aria-label="Charge point"><option>BLR-MG-001</option></select><button class="btn">Get version</button><button class="btn">Push full</button><button class="btn">Push changes</button></div></div>
+</div>
+
+<div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:8px"><div><h2 style="margin:0;font-size:20px">Users &amp; roles</h2><div style="color:#64748B;font-size:14px;margin-top:2px">Sign-in through Casdoor SSO</div></div><button class="btn" style="background:#047857;color:#fff;border-color:#047857">+ Invite user</button></div>
+<div class="card" style="padding:0;overflow-x:auto"><table class="t" style="min-width:760px">
+<thead><tr><th scope="col" style="width:20%">Name</th><th scope="col" style="width:26%">Email</th><th scope="col" style="width:18%">Role</th><th scope="col" style="width:16%">Organization</th><th scope="col" style="width:10%">Status</th><th scope="col" style="width:10%;text-align:right">Action</th></tr></thead>
+<tbody>
+<tr><td><b>Kumar G</b></td><td>kumar@acme.example</td><td>Super admin</td><td>Acme</td><td><span class="pill" style="background:#DCFCE7;color:#15803D">Active</span></td><td style="text-align:right"><button class="btn" style="height:30px;font-size:13px">Edit</button></td></tr>
+<tr><td><b>Priya N</b></td><td>priya@acme.example</td><td>Operator</td><td>Acme</td><td><span class="pill" style="background:#DCFCE7;color:#15803D">Active</span></td><td style="text-align:right"><button class="btn" style="height:30px;font-size:13px">Edit</button></td></tr>
+<tr><td><b>Ravi T</b></td><td>ravi@mall.example</td><td>Org admin</td><td>Mall Ops</td><td><span class="pill" style="background:#DCFCE7;color:#15803D">Active</span></td><td style="text-align:right"><button class="btn" style="height:30px;font-size:13px">Edit</button></td></tr>
+<tr><td><b>Support Bot</b></td><td>support@acme.example</td><td>Support</td><td>Acme</td><td><span class="pill" style="background:#E5E7EB;color:#4B5563">Disabled</span></td><td style="text-align:right"><button class="btn" style="height:30px;font-size:13px">Edit</button></td></tr>
+</tbody></table></div>
+
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1150}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

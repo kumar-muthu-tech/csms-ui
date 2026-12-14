@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Side menu</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif}
+a.nav{display:flex;align-items:center;gap:10px;height:36px;padding:0 10px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:500}
+a.nav:hover{background:#1E293B}
+</style>
+</helmet>
+<div style="width:248px;min-height:1000px;box-sizing:border-box;background:#0F172A;color:#CBD5E1;padding:16px 12px;display:flex;flex-direction:column;gap:2px">
+<div style="display:flex;align-items:center;gap:10px;padding:4px 8px 16px;color:#fff;font-weight:700;font-size:16px">
+<span style="width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#10B981,#047857);display:grid;place-items:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span>CSMS Console</div>
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="3">
+<div style="font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#94A3B8;padding:14px 10px 4px">{{g.name}}</div>
+<sc-for list="{{g.items}}" as="it" hint-placeholder-count="4">
+<a class="nav" href="{{it.href}}" style="{{it.style}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/></svg><span style="flex:1">{{it.label}}</span><sc-if value="{{it.badge}}" hint-placeholder-val="{{ false }}"><span style="background:#DC2626;color:#fff;border-radius:99px;font-size:11px;font-weight:700;padding:1px 7px">{{it.badge}}</span></sc-if></a>
+</sc-for>
+</sc-for>
+<div style="margin-top:auto;padding:16px 10px 0;border-top:1px solid #1E293B;font-size:12px;color:#94A3B8;line-height:1.5">v1.0 · API healthy<br>3 CPs connected on 1.6, 2 on 2.0.1, 1 on 2.1</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"text","default":"dashboard"},"$preview":{"width":248,"height":1000}}'>
+class Component extends DCLogic {
+renderVals() {
+const a = this.props.active ?? 'dashboard';
+const def = [
+['Operate', [['dashboard','Dashboard','Dashboard.dc.html'],['map','Live map','Dashboard.dc.html'],['cps','Charge points','ChargePoints.dc.html'],['sessions','Sessions','Sessions.dc.html'],['res','Reservations','Sessions.dc.html'],['alarms','Alarms','Dashboard.dc.html',3]]],
+['Customers', [['tokens','ID tokens','Customers.dc.html'],['users','Users & roles','Customers.dc.html']]],
+['Pricing', [['tariffs','Tariffs','Tariffs.dc.html'],['cdr','Invoices / CDRs','Tariffs.dc.html']]],
+['Smart charging', [['load','Load management','SmartCharging.dc.html'],['profiles','Charging profiles','SmartCharging.dc.html']]],
+['Maintenance', [['fw','Firmware','Maintenance.dc.html'],['diag','Diagnostics & logs','Maintenance.dc.html'],['certs','Certificates','Maintenance.dc.html'],['sec','Security events','Maintenance.dc.html']]],
+['Insights', [['reports','Reports','Admin.dc.html'],['audit','Audit log','Admin.dc.html']]],
+['Admin', [['orgs','Organizations & sites','Admin.dc.html'],['hooks','Webhooks & API keys','Admin.dc.html'],['settings','Settings','Admin.dc.html']]]
+];
+return { groups: def.map(([name, items]) => ({ name, items: items.map(([key, label, href, badge]) => ({
+label, href, badge: badge ? String(badge) : '',
+style: key === a ? 'background:#047857;color:#fff' : 'color:#CBD5E1'
+})) })) };
+}
+}
+</script>
+</body>
+</html>

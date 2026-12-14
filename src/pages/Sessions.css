@@ -1,0 +1,12 @@
+.pg-Sessions{margin:0;font-family:Inter,system-ui,sans-serif;color:#0F172A;background:#F1F5F9}
+.pg-Sessions .card{background:#fff;border:1px solid #E2E8F0;border-radius:12px;padding:18px}
+.pg-Sessions .lbl{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#64748B}
+.pg-Sessions .t{border-collapse:separate;border-spacing:0;overflow:clip;width:100%;font-size:14px}
+.pg-Sessions .t th{text-align:left;font-weight:600;font-size:12px;color:#64748B;padding:10px 12px;border-bottom:1px solid #E2E8F0;background:#F8FAFC}
+.pg-Sessions .t td{padding:11px 12px;border-bottom:1px solid #E2E8F0}
+.pg-Sessions .t tbody tr:last-child td{border-bottom:0}
+.pg-Sessions .t tbody tr:hover{background:#F8FAFB}
+.pg-Sessions .pill{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;white-space:nowrap}
+.pg-Sessions .btn{font:600 14px Inter;height:40px;padding:0 16px;border-radius:8px;border:1px solid #CBD5E1;background:#fff;color:#0F172A;cursor:pointer}
+.pg-Sessions .sel{font:14px Inter;height:40px;padding:0 12px;border-radius:8px;border:1px solid #CBD5E1;background:#fff}
+.pg-Sessions .tl{border-left:2px solid #E2E8F0;margin-left:6px;padding-left:18px;display:flex;flex-direction:column;gap:14px;font-size:14px}

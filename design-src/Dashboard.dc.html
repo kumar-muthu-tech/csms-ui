@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dashboard</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#0F172A;background:#F1F5F9}
+.card{background:#fff;border:1px solid #E2E8F0;border-radius:12px;padding:18px}
+.lbl{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#64748B}
+.t{border-collapse:separate;border-spacing:0;overflow:clip;width:100%;font-size:14px}
+.t th{text-align:left;font-weight:600;font-size:12px;color:#64748B;padding:10px 12px;border-bottom:1px solid #E2E8F0}
+.t td{padding:11px 12px;border-bottom:1px solid #E2E8F0}
+.t tbody tr:last-child td{border-bottom:0}.t tbody tr:hover{background:#F8FAFB}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px}
+.btn{font:600 14px Inter;height:40px;padding:0 16px;border-radius:8px;border:1px solid #CBD5E1;background:#fff;color:#0F172A;cursor:pointer}
+a.link{color:#047857;font-weight:600;text-decoration:none}a.link:hover{text-decoration:underline}
+</style>
+</helmet>
+<div style="display:flex;flex-wrap:wrap;min-height:1320px">
+<dc-import name="Sidebar" active="dashboard" hint-size="248px,1320px"></dc-import>
+<div style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column">
+<dc-import name="Topbar" hint-size="100%,56px"></dc-import>
+<main style="padding:24px 28px;display:flex;flex-direction:column;gap:16px">
+
+<div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px">
+<div><h1 style="margin:0;font-size:24px">Dashboard</h1><div style="color:#64748B;font-size:14px;margin-top:2px">Fleet health at a glance · updates live, last event 2 s ago</div></div>
+<div style="display:flex;gap:8px"><button class="btn">All sites ▾</button><button class="btn">Today ▾</button><button class="btn" style="background:#047857;color:#fff;border-color:#047857">Export</button></div>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px">
+<div class="card"><div class="lbl">Charge points online</div><div style="font-size:30px;font-weight:700;margin-top:4px">5 <span style="font-size:16px;color:#64748B;font-weight:500">/ 6</span></div><div style="font-size:12px;color:#B91C1C;font-weight:600">1 offline over 15 min</div></div>
+<div class="card"><div class="lbl">Active sessions</div><div style="font-size:30px;font-weight:700;margin-top:4px">4</div><div style="font-size:12px;color:#15803D;font-weight:600">▲ 1 vs. an hour ago</div></div>
+<div class="card"><div class="lbl">Power now</div><div style="font-size:30px;font-weight:700;margin-top:4px">112 kW</div><div style="font-size:12px;color:#64748B">peak today 164 kW</div></div>
+<div class="card"><div class="lbl">Energy today</div><div style="font-size:30px;font-weight:700;margin-top:4px">412 kWh</div><div style="font-size:12px;color:#15803D;font-weight:600">▲ 8% vs. yesterday</div></div>
+<div class="card"><div class="lbl">Revenue today</div><div style="font-size:30px;font-weight:700;margin-top:4px">₹6,180</div><div style="font-size:12px;color:#64748B">avg ₹15.0 per kWh</div></div>
+</div>
+
+<div style="display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:14px">
+<div class="card">
+<div style="display:flex;justify-content:space-between;align-items:center"><div class="lbl">Energy delivered · last 7 days (kWh)</div><div style="display:flex;gap:4px;font-size:12px;font-weight:600"><span style="padding:4px 10px;border-radius:6px;background:#ECFDF5;color:#047857">Energy</span><span style="padding:4px 10px;color:#64748B">Revenue</span><span style="padding:4px 10px;color:#64748B">Sessions</span></div></div>
+<div style="display:flex;align-items:flex-end;gap:18px;height:190px;margin-top:18px;padding:0 6px;border-bottom:1px solid #E2E8F0">
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;justify-content:flex-end;height:100%"><span style="font-size:12px;color:#64748B">310</span><div style="width:100%;height:140px;background:#10B981;border-radius:6px 6px 0 0"></div></div>
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;justify-content:flex-end;height:100%"><span style="font-size:12px;color:#64748B">342</span><div style="width:100%;height:155px;background:#10B981;border-radius:6px 6px 0 0"></div></div>
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;justify-content:flex-end;height:100%"><span style="font-size:12px;color:#64748B">298</span><div style="width:100%;height:135px;background:#10B981;border-radius:6px 6px 0 0"></div></div>
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;justify-content:flex-end;height:100%"><span style="font-size:12px;color:#64748B">376</span><div style="width:100%;height:170px;background:#10B981;border-radius:6px 6px 0 0"></div></div>
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;justify-content:flex-end;height:100%"><span style="font-size:12px;color:#64748B">401</span><div style="width:100%;height:182px;background:#10B981;border-radius:6px 6px 0 0"></div></div>
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;justify-content:flex-end;height:100%"><span style="font-size:12px;color:#64748B">265</span><div style="width:100%;height:120px;background:#10B981;border-radius:6px 6px 0 0"></div></div>
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;justify-content:flex-end;height:100%"><span style="font-size:12px;font-weight:700">412</span><div style="width:100%;height:187px;background:#047857;border-radius:6px 6px 0 0"></div></div>
+</div>
+<div style="display:flex;gap:18px;padding:6px 6px 0;font-size:12px;color:#64748B"><span style="flex:1;text-align:center">Mon</span><span style="flex:1;text-align:center">Tue</span><span style="flex:1;text-align:center">Wed</span><span style="flex:1;text-align:center">Thu</span><span style="flex:1;text-align:center">Fri</span><span style="flex:1;text-align:center">Sat</span><span style="flex:1;text-align:center;font-weight:700;color:#0F172A">Today</span></div>
+</div>
+<div class="card">
+<div style="display:flex;justify-content:space-between;align-items:center"><div class="lbl">Open alarms</div><a class="link" href="#" style="font-size:13px">View all</a></div>
+<div style="display:flex;flex-direction:column;margin-top:8px">
+<div style="display:flex;gap:10px;padding:12px 0;border-bottom:1px solid #E2E8F0"><span class="pill" style="background:#FEE2E2;color:#B91C1C;height:fit-content">Critical</span><div style="font-size:14px;line-height:1.4"><b>Ground fault, connector 1</b><div style="font-size:12px;color:#64748B">BLR-IND-021 · 8 min ago</div></div></div>
+<div style="display:flex;gap:10px;padding:12px 0;border-bottom:1px solid #E2E8F0"><span class="pill" style="background:#FEF3C7;color:#92400E;height:fit-content">Warning</span><div style="font-size:14px;line-height:1.4"><b>Offline for over 15 min</b><div style="font-size:12px;color:#64748B">BLR-HSR-003 · 42 min ago</div></div></div>
+<div style="display:flex;gap:10px;padding:12px 0"><span class="pill" style="background:#DBEAFE;color:#1D4ED8;height:fit-content">Info</span><div style="font-size:14px;line-height:1.4"><b>Firmware 3.1.1 pending</b><div style="font-size:12px;color:#64748B">BLR-MG-002 · 2 h ago</div></div></div>
+</div>
+</div>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px">
+<div class="card"><div class="lbl">Connector status · 12 connectors</div>
+<div style="display:flex;height:14px;border-radius:7px;overflow:hidden;margin:16px 0 12px"><span style="flex:5;background:#16A34A"></span><span style="flex:4;background:#0891B2"></span><span style="flex:2;background:#2563EB"></span><span style="flex:1;background:#DC2626"></span></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:13px"><span>● Available 5</span><span>⚡ Charging 4</span><span>▲ Preparing 2</span><span>✖ Faulted 1</span></div></div>
+<div class="card"><div class="lbl">Fleet by OCPP version</div>
+<div style="display:flex;flex-direction:column;gap:10px;margin-top:14px;font-size:13px">
+<div style="display:flex;align-items:center;gap:10px"><span style="width:64px">1.6</span><span style="flex:1;height:10px;background:#E8ECF1;border-radius:5px"><span style="display:block;width:60%;height:100%;background:#1D4ED8;border-radius:5px"></span></span><b>3</b></div>
+<div style="display:flex;align-items:center;gap:10px"><span style="width:64px">2.0.1</span><span style="flex:1;height:10px;background:#E8ECF1;border-radius:5px"><span style="display:block;width:40%;height:100%;background:#4338CA;border-radius:5px"></span></span><b>2</b></div>
+<div style="display:flex;align-items:center;gap:10px"><span style="width:64px">2.1</span><span style="flex:1;height:10px;background:#E8ECF1;border-radius:5px"><span style="display:block;width:20%;height:100%;background:#7E22CE;border-radius:5px"></span></span><b>1</b></div>
+</div></div>
+<div class="card"><div class="lbl">Network uptime · 30 days</div><div style="font-size:30px;font-weight:700;margin-top:6px">99.2%</div><div style="font-size:12px;color:#64748B">Target 99.0% · 2 incidents · mean time to repair 38 min</div></div>
+</div>
+
+<div class="card" style="padding:0">
+<div style="display:flex;justify-content:space-between;align-items:center;padding:16px 18px 6px"><div class="lbl">Live sessions</div><a class="link" href="Sessions.dc.html" style="font-size:13px">Open sessions</a></div>
+<table class="t">
+<thead><tr><th scope="col" style="width:11%">Session</th><th scope="col" style="width:17%">Charge point</th><th scope="col" style="width:8%">EVSE</th><th scope="col" style="width:18%">Token</th><th scope="col" style="width:10%">Started</th><th scope="col" style="width:14%">Energy</th><th scope="col" style="width:10%;text-align:right">Cost</th><th scope="col" style="width:12%;text-align:right">Action</th></tr></thead>
+<tbody>
+<tr><td>#10482</td><td><b>BLR-MG-001</b></td><td>1</td><td>RFID-8841</td><td>14:02</td><td>12.4 kWh</td><td style="text-align:right">₹186.00</td><td style="text-align:right"><button class="btn" style="height:30px;font-size:13px;color:#B91C1C;border-color:#F3C4C4">Stop</button></td></tr>
+<tr><td>#10483</td><td><b>BLR-MG-002</b></td><td>1</td><td>APP-u1932</td><td>14:20</td><td>21.9 kWh</td><td style="text-align:right">₹328.50</td><td style="text-align:right"><button class="btn" style="height:30px;font-size:13px;color:#B91C1C;border-color:#F3C4C4">Stop</button></td></tr>
+<tr><td>#10484</td><td><b>BLR-MG-002</b></td><td>2</td><td>RFID-2210</td><td>14:31</td><td>9.8 kWh</td><td style="text-align:right">₹147.00</td><td style="text-align:right"><button class="btn" style="height:30px;font-size:13px;color:#B91C1C;border-color:#F3C4C4">Stop</button></td></tr>
+<tr><td>#10485</td><td><b>BLR-WF-007</b></td><td>1</td><td>eMAID-IN*TRX*E1</td><td>14:44</td><td>30.2 kWh</td><td style="text-align:right">₹453.00</td><td style="text-align:right"><button class="btn" style="height:30px;font-size:13px;color:#B91C1C;border-color:#F3C4C4">Stop</button></td></tr>
+</tbody></table>
+</div>
+
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1320}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

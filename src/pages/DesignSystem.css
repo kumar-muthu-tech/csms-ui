@@ -1,0 +1,5 @@
+.pg-DesignSystem{margin:0;font-family:Inter,system-ui,sans-serif;color:#0F172A}
+.pg-DesignSystem .t{border-collapse:separate;border-spacing:0;overflow:clip;width:100%;border:1px solid #E2E8F0;border-radius:10px;font-size:13px}
+.pg-DesignSystem .t th{text-align:left;font-weight:600;color:#64748B;padding:9px 12px;border-bottom:1px solid #E2E8F0;background:#F8FAFC}
+.pg-DesignSystem .t td{padding:10px 12px;border-bottom:1px solid #E2E8F0}
+.pg-DesignSystem .t tbody tr:last-child td{border-bottom:0}
